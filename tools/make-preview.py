@@ -31,11 +31,11 @@ def oklch(L, C, h):
         C *= 0.95
 
 
-def card(main, bar):
+def card(main, bar, top=0.10):
     """A placeholder poster: one colour, a lighter top, and a bar where a title would be."""
     im = Image.new("RGB", (W * 4, H * 4), main)
     d = ImageDraw.Draw(im)
-    d.rectangle((0, 0, W * 4, H * 1.4), fill=tuple(min(255, round(c + (255 - c) * 0.10)) for c in main))
+    d.rectangle((0, 0, W * 4, H * 1.4), fill=tuple(min(255, round(c + (255 - c) * top)) for c in main))
     d.rounded_rectangle((W * 0.6, H * 2.9, W * 3.4, H * 3.3), radius=10, fill=bar)
     return im.resize((W, H), Image.LANCZOS)
 
@@ -52,8 +52,9 @@ for i in range(20):
     v = random.randint(238, 252)
     cards.append(card((v, v, v), oklch(0.6, 0.2, i * 36) if i % 2 else (40, 40, 44)))
 for i in range(20):
-    v = random.randint(14, 34)
-    cards.append(card((v, v, v + 2), oklch(0.7, 0.18, i * 36 + 18) if i % 2 else (225, 225, 225)))
+    v = random.randint(6, 14)
+    # Plain black cards get a dim bar: a white one would make the sorting file them under grey.
+    cards.append(card((v, v, v + 2), oklch(0.7, 0.18, i * 36 + 18) if i % 2 else (70, 70, 74), top=0.03))
 random.shuffle(cards)
 
 with tempfile.TemporaryDirectory() as tmp:
