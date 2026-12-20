@@ -1,0 +1,8 @@
+tmp/
+edit-page_files/
+*.zip
+dist/
+__pycache__/
+meine-liste*.csv
+# the earlier Python prototype; not part of the extension
+boxdsort.py

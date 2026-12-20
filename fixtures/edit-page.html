@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)https://letterboxd.com/example_user/list/my-physical-media-collection/edit/ -->
+<html id="html" lang="en" class="no-mobile js page-layout-grid context-client-not-app cssanimations backdropfilter csstransforms supports csstransforms3d csstransitions flexbox flexboxlegacy objectfit object-fit svg touchevents has-no-touch" data-useragent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36" data-platform="Linux x86_64"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	
+	
+	
+<script>
+(() => {
+	try {
+		const stored = sessionStorage.getItem('letterboxd.trailer-request');
+		if (!stored) return;
+		sessionStorage.removeItem('letterboxd.trailer-request');
+		const request = JSON.parse(stored);
+		const now = Date.now();
+		if (!request || request.path !== location.pathname || !Number.isFinite(request.expires)
+				|| request.expires <= now || request.expires > now + 60000) return;
+		document.addEventListener('DOMContentLoaded', () => {
+			document.body.classList.add('js-play-trailer');
+		}, { once: true });
+	} catch (_) {
+		// Unavailable storage or an invalid instruction must not affect ordinary page loading.
+	}
+})();
+</script>
+
+	
+	
+			
+		
+	<meta name="viewport" content="width=1024">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+	
+	
+	<meta property="og:url" content="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/">
+	
+	<meta property="og:title" content="Edit your ‘My Physical Media Collection’ list">
+	<meta property="og:image" content="https://s.ltrbxd.com/static/img/default-share-BreRymVw.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+	<meta property="fb:app_id" content="173683136069040">
+	
+	<meta name="application-name" content="Letterboxd">
+	<meta name="theme-color" content="#14181C">
+	<meta name="msapplication-TileColor" content="#445566">
+	<meta name="apple-itunes-app" content="app-id=1054271011, affiliate-data=11l5KW, app-argument=https://letterboxd.com/example_user/list/my-physical-media-collection/edit/">
+	<meta name="mobile-web-app-capable" content="yes">
+	
+
+	<title>‎Edit your ‘My Physical Media Collection’ list • Letterboxd</title>
+	<script>
+		
+		((r, n) => {
+			r.dataset.useragent = n.userAgent
+			r.dataset.platform = n.platform
+		})(document.documentElement, navigator)
+
+		var isMobile = false,
+			isMobileOptimised = false,
+			renderMobile = false,
+			useStaticFonts = false,
+			disableFrameProtection = false,
+			baseURL = '',
+			staticAssetBaseURL = 'https://s.ltrbxd.com/'.slice(0, -1),
+			successMessages = [],
+			errorMessages = [],
+			stickyMessages = [],
+			globals = {
+			autoAddFilm: false
+				, spinners: {
+					ajax_242d35: 'https://s.ltrbxd.com/static/img/spinner-dark-2x-BA9SNVrD.gif',
+					spinner_12_2C3641: 'https://s.ltrbxd.com/static/img/spinner-dark-2x-BA9SNVrD.gif',
+					spinner_14_20272f: 'https://s.ltrbxd.com/static/img/spinner-dark-2x-BA9SNVrD.gif',
+					spinner_16_161B21: 'https://s.ltrbxd.com/static/img/spinner-dark-2x-BA9SNVrD.gif'
+				}
+			},
+			supermodelCSRF = "",
+			configuration = {
+				cloudflare: {
+					turnstile: {
+						managedSiteKey: '0x4AAAAAACeEHQVg5SDQxB2s',
+						invisibleSiteKey: '0x4AAAAAACoeo5dsZfnzc50M',
+					}
+				},
+			},
+			geolocation = {
+				country: "",
+				region: ""
+			},
+			privacyPolicyDetails = function(privacyPolicy) {
+				
+				const policies = {
+				'Anyone': { 'label': 'Anyone', 'description': 'Anyone (public)', 'tooltip': 'Reactions visible to anyone' },
+				
+				'Friends': { 'label': 'Friends', 'description': 'Close Friends (selected by you)', 'tooltip': 'Reactions visible to owner’s Close Friends' },
+				
+				'You': { 'label': 'Private', 'description': 'You (private)', 'tooltip': 'Reactions only visible to you' },
+				
+				'Draft': { 'label': 'Draft', 'description': 'Draft entry', 'tooltip': 'Draft entry' },
+				}
+				return policies[privacyPolicy]
+			},
+			sharePolicyDetails = function(sharePolicy) {
+				
+				const policies = {
+				'Anyone': { 'label': 'Anyone', 'description': 'Anyone with share link', 'tooltip': 'Visible to anyone (with link)' },
+				
+				'Friends': { 'label': 'Friends', 'description': 'Friends (people you follow) with share link', 'tooltip': 'Visible to the member’s friends (with link)' },
+				
+				'You': { 'label': 'Private', 'description': 'You (private list)', 'tooltip': 'Only visible to you' },
+				}
+				return policies[sharePolicy]
+			},
+			person = {
+				username: ""
+				, loggedIn: false
+				
+				, showAds: true
+				, role: "guest"
+				, hasExtendedServiceFilters: false
+				, canBulkAddToLists: false
+				, canFilterOwned: false
+				, canPublishStories: false
+				, canHaveHqDashboard: false
+				, hasMemberStatistics: false
+				, blockedMembers: []
+				, showAdultContent: false
+				, validated: null
+				, trusted: false
+				, hasBlocked : function(member) { for (var i = 0; i !== person.blockedMembers.length; i++) {if (person.blockedMembers[i] === member) return true;} return false; }
+				, getCustomPoster : function(uid) { return null; }
+				, getCustomBackdrop : function(uid) { return null; }
+			},
+			disableAds = true,
+			analytic_params = {};
+		
+		
+supermodelCSRF = 'REDACTED'; geolocation.country = 'DE'; geolocation.usPrivacyRegion = false; geolocation.region = 'DE-SN'; analytic_params['user_type'] = 'Member'; analytic_params['member_type'] = 'PRO'; person.username = "example_user"; person.lid = "oONgT"; person.loggedIn = true; person.profileLink = "/example_user/"; person.optimisedPosters = false; person.role = "pro"; person.moderator = false; person.showAds = false; person.canUpgradeToPro = false; person.hasExtendedServiceFilters = true; person.canBulkAddToLists = false; person.canFilterOwned = true; person.canAccessEnhancedFilters = false; person.canPublishStories = false; person.canHaveHqDashboard = false; person.hasMemberStatistics = true; person.canAccessFilmStats = false; person.canImport = true; person.blockedMembers = []; person.showAdultContent = true; person.validated = true; person.saleSharingOptOut = false; person.trusted = false; person.avatarURL16 = "https://secure.gravatar.com/avatar/63fb9396efb05953ce63b3180b2a6dad?rating=PG&size=32&border=&default=https%3A%2F%2Fs.ltrbxd.com%2Fstatic%2Fimg%2Favatar32-D9EKbHHo.png"; person.avatarURL24 = "https://secure.gravatar.com/avatar/63fb9396efb05953ce63b3180b2a6dad?rating=PG&size=48&border=&default=https%3A%2F%2Fs.ltrbxd.com%2Fstatic%2Fimg%2Favatar48-DSi8lXxI.png"; person.posterMode = "All"; person.privacyPolicy = "Anyone"; person.canHaveCustomPosters = false; person.getCustomPoster = function(uid) { const posters = {}; return posters[uid]; }; person.canHaveContributorPosters = false; person.getContributorPoster = function(contributor) { const posters = {}; return posters[contributor]; }; person.getCustomBackdrop = function(uid) { const backdrops = {}; return backdrops[uid]; }; person.canHaveCustomBackdrops = false; person.showVideoStore = true; person.canSeePrivateViewings = false; person.canUseServerSideReviewTranslations = false; person.canSeePrivateNotes = false; person.canSeeBugoniaEasterEgg = true; person.canSeeListStatistics = true;
+
+	</script>
+	<script>
+	window.noTrack = false;
+	
+	
+window.optionalTrackingConfig = {
+	
+	advertisingBannerWordingId: 'optional-tracking-web-advertising-banner-2',
+	advertisingAcceptLabel: 'Allow personalized ad cookies',
+	advertisingRejectLabel: 'Decline personalized ad cookies',
+	advertisingBannerMessage: 'May we share your browsing activity with ad partners for targeted advertising? Your third-party analytics choice stays the same.',
+	
+	adsDescription: 'Allow ad partners to use your browsing activity for targeted advertising.',
+	regionalMessage: '\u003cp\u003eWe and our partners use cookies, scripts and similar technologies (“Cookies”), including to analyze site usage (via certain clicks and form content), and personalize advertisements, as described in our \u003ca href=\"/legal/privacy-notice/\"\u003ePrivacy notice\u003c/a\u003e.\u003c/p\u003e\u003cp\u003eBy using this site, you agree to our \u003ca href=\"/legal/privacy-notice/\"\u003ePrivacy notice\u003c/a\u003e and \u003ca href=\"/legal/terms-of-use/\"\u003eTerms of use\u003c/a\u003e.\u003c/p\u003e',
+	regionalAcceptLabel: 'Accept all cookies',
+	regionalRejectLabel: 'Mandatory cookies only',
+	regionalManageLabel: 'More options',
+	regionalWordingId: 'optional-tracking-regional-browser-choices-3',
+	browserOptInWordingId: 'sale-sharing-browser-opt-in-7',
+	browserOptIn: {
+		title: 'Cookie confirmations',
+		message: '',
+		analyticsLabel: 'Third-party analytics',
+		adsLabel: 'Personalized third-party ads',
+		confirmLabel: 'Confirm opt-in',
+		changeLabel: 'Change selection'
+	},
+	accountOptInWordingId: 'sale-sharing-privacy-choices-6',
+	accountOptIn: {
+		title: 'Opt back in on my account',
+		message: 'Allow “sale” or “sharing” for “targeted advertising” on your Letterboxd account? Your browser choices still apply.',
+		confirmLabel: 'Confirm account opt-in',
+		cancelLabel: 'Cancel'
+	},
+	advertisingWordingId: 'optional-tracking-advertising-1',
+	saleSharingWordingId: 'sale-sharing-privacy-choices-8',
+	privacyNoticeUrl: '/legal/privacy-notice/',
+	version: 'optional-tracking-1',
+	mode: 'OptIn',
+	bannerWordingId: 'optional-tracking-web-analytics-banner-2',
+	message: 'Your choice applies only to this browser. Advertising privacy choices are managed separately and do not remove ads for free members or visitors. You can change this anytime in \u003ca href=\"/privacy-choices/\"\u003eYour Privacy Choices\u003c/a\u003e.',
+	acceptLabel: 'Allow third-party analytics',
+	rejectLabel: 'Reject',
+	manageLabel: 'Manage Preferences',
+	analytics: {
+		id: 'optional-tracking-web-analytics-choice-1',
+		label: 'Third-party analytics',
+		description: 'Allow us to measure how you use Letterboxd.'
+	}
+};
+
+</script>
+
+<script src="./edit-page_files/optional-tracking-vbgBFo1v.js"></script>
+
+	
+
+<script>
+	window.saleSharingConfig = {
+		recordUrl: '/ajax/privacy-choices/',
+		gpp: true,
+		region: geolocation.region
+	};
+</script>
+<script src="./edit-page_files/sale-sharing-CSp3oUtf.js"></script>
+
+  <script type="module" crossorigin="" src="./edit-page_files/gpp-F4yGK2ZD.js"></script>
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D36W847_.js">
+
+
+
+	<script>
+	window.dataLayer = window.dataLayer || [];
+	window.gtag = window.gtag || function () {
+		dataLayer.push(arguments);
+	};
+	function ga() {}
+</script>
+
+	<script>
+		
+		window.analyticsConsentRequired = true;
+
+
+		if (!analytic_params['template']) {
+			analytic_params['template'] = '/object/filmlist/edit';
+		}
+
+		
+	</script>
+	
+	<script src="./edit-page_files/google-tag-privacy-PZSaWYd-.js"></script><script async="" src="./edit-page_files/js"></script>
+
+
+	
+<script>
+function ASAP(callback) {
+	if (window.__ASAPPED) {
+		callback()
+		return
+	}
+	if (!window.__ASAP) {
+		window.__ASAP = []
+	}
+	window.__ASAP.push(callback)
+}
+</script>
+
+	<script>
+		
+
+		
+			
+		
+
+		
+
+		
+		
+			
+		
+	</script>
+	
+
+	<link rel="manifest" href="https://letterboxd.com/manifest.json">
+	<link rel="author" type="text/plain" href="https://letterboxd.com/humans.txt">
+	<link rel="mask-icon" href="https://s.ltrbxd.com/static/img/letterboxd-decal-l-16px-DorUFlWn.svg" color="#445566">
+	<link rel="shortcut icon" sizes="196x196" href="https://s.ltrbxd.com/static/img/touch-icon-192x192-lO1g3Ot4.png">
+	<link rel="apple-touch-icon" href="https://letterboxd.com/apple-touch-icon.png">
+	<link rel="shortcut icon" href="https://letterboxd.com/favicon.ico">
+	<link rel="search" type="application/opensearchdescription+xml" title="Letterboxd" href="https://letterboxd.com/static/opensearch.xml">
+	
+	
+	
+
+	
+  <script type="module" crossorigin="" src="./edit-page_files/app-detection-CVw6EUmC.js"></script>
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/P2Xu9kJm.js">
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C7etpEb4.js">
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D36W847_.js">
+  <link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D6IZ2zgm.js">
+
+	
+	
+			
+		<script type="module" crossorigin="" src="./edit-page_files/main-DUESJcJx.js"></script>
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/9C0vUP4u.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/P2Xu9kJm.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D_GycHFN.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CI4axUpb.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DxYUx8xA.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/B3zNRrDc.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/sf4fmDcT.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D0WjQjsG.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/4xvnKv7I.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BNu43IiG.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CeA54qlt.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C6ZBybhW.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/XNYakLrw.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CuyTkb7v.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/B1vU5IBq.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C6z1qQGE.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C7etpEb4.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/S5eI-mXN.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Bv3T-HU4.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CBj40mA-.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/WlWVCv9e.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Dflwvgum.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D0LO6OH5.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/tGDoDJxR.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BQM0L9gO.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CnU5bMLJ.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/9-QKprFS.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/GOLwLtZP.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D-Q7JrW5.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DUTjbZNf.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BAo9rWn1.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DVUx_J4y.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D36W847_.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C374-d1y.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DC_sqLdb.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DEOEo2hH.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BDUk4R2k.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CKZsPX3Z.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/K_XC6Vcq.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CB-IGJGU.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D300AOtD.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DRZ95kRd.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DJ6DrH7B.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BIs8CsuC.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DLmvssvo.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BQ6hl4pI.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Db2WFJxl.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Diai4Jxl.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DCnHm2r7.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/COCZC6YS.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CmPX9xjw.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BTifQOcG.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Bz4zLhs5.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/mIqfxdXU.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DctmSSgi.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DeQ5MWFg.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BZpFf8vJ.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BJeifvdA.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C45-r5Yd.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DeLhKxRR.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Vq1tbxbT.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/FKcu9SNe.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/gaRAGTSb.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DP1C4Bp9.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BRJcrdu6.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CVKAIkTp.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/tOkjEd4k.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/xsVza_MD.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D9wiTyTS.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/agmWJLho.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CLCzWazi.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/B6FqNmIX.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DJDJAve3.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/GvsLgZmy.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BOShulz9.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D4FIDKfV.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Rk7ncXyj.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/F0VcJICI.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Cw3dpqU4.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CCJ1ThHJ.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CCRitRj3.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/ZpQ6wPXa.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/B3hLcDs2.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CcWC7Zsl.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BgxfvzQm.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DFOMqLUh.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/t6bw0jj4.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CJ96RTuM.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DpZpGzMK.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DWpwZNy2.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/dwj1O-2a.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BL4tAII_.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D9gV-4Af.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CUODJrT0.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/pic2UlDW.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CSQUMw27.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CvI8OKi1.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Dq10TNrr.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D2UWOGCO.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/aDiLuxPb.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DWlbTSK9.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BkCui6zZ.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DSgNgr9-.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/vJxbp9Mj.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DJ8NOANO.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DflHtO2S.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D5r7NXcM.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Ct8fv4vC.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/L9u7ewRE.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/UrbHIeF3.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/-pVPFYLj.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/B5kXfI5W.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Brd5w9bA.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BYVgyFCK.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/6uiaR1D5.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BnrrIeeW.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DJaToXd8.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/0brcobNE.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CWctnF80.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DgaUSIlS.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DPOHOrnT.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BhCmOCxg.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BKCY2uCR.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DMdYD8Z2.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/CIuBkqbr.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/C2pdfyeY.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Bug6L_Di.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DTXsGuxo.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/dKFKqotr.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Bdw0vtn1.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/Cp6KYC0Z.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BZoeCo3p.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/tKIiQoTB.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/YxFLGc8q.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D_LVd4dP.js">
+		<link rel="modulepreload" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/DaOT9Mma.js">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/modal-manager-Dh9ntnoQ.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/spinner-CE7dyJD7.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/letterboxd-spinner-Ba96yDU9.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/production-masthead-m0vRESZs.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/dialog-controls-BqjEFSV6.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/watch-link-B3571G9o.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/checkbox-input-Ba07E2kY.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/regional-choices-BGTkTcXC.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/private-note-modal-DnVbJix-.css">
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/main-CQRpFykt.css">
+	
+
+			
+			
+			
+			
+			
+			
+			
+
+			
+					
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/desktop-BiM_xISF.css">
+	
+				
+		
+
+	
+		
+			
+		<link rel="stylesheet" crossorigin="" href="./edit-page_files/editor-5PaEW_i0.css">
+	
+		
+	
+		
+	
+
+	
+	
+
+	
+
+
+
+
+
+	<script>
+	ASAP(function() {
+		if ( $.cookie("letterboxd.admin.signed.in") === person.username ) {
+			successMessages.push("You are signed in as " + person.username);
+			$(function(){$("#header, #content, body").css("background","#543");});
+		}
+	})
+	</script>
+	
+<style></style><link rel="modulepreload" as="script" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/D_lOJUrx.js"><link rel="modulepreload" as="script" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BXiT_oKY.js"><link rel="modulepreload" as="script" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/4rzJbhMK.js"><link rel="modulepreload" as="script" crossorigin="" href="https://s.ltrbxd.com/static/js/es/chunks/BupDgg0s.js"><link rel="stylesheet" crossorigin="" href="./edit-page_files/list-editor-CRa45G7K.css"></head>
+
+<body class="logged-in my-own-page" data-owner="example_user" data-drop-target-for-element="true">
+	
+
+
+
+
+
+
+
+
+
+
+<template id="share-policy-icon-anyone"></template> <template id="share-policy-icon-friends"></template> <template id="share-policy-icon-you"></template> <template id="icon-dismiss-12"></template> <template id="icon-add-16"></template> <template id="icon-search-16"></template> <div hidden=""> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16" id="icon-pencil-16"><path fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11.681 1.823c.431-.43 1.13-.43 1.56 0l.936.936c.43.43.43 1.129 0 1.56L5.5 13a.66.66 0 0 1-.314.176l-3.414 1.318a.22.22 0 0 1-.266-.266l1.318-3.414A.66.66 0 0 1 3 10.5zM10.25 3.25l2.5 2.5" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16" id="icon-trash-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="m10.25 7-.884 6.632a1 1 0 0 1-.992.868H3.626a1 1 0 0 1-.992-.868L1.75 7M.75 4.5h10.5M3.5 4.5V2a.5.5 0 0 1 .5-.5h4a.5.5 0 0 1 .5.5v2.5" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14" id="icon-grabber-16"><path fill="currentColor" fill-rule="evenodd" d="M1.5 3.5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m-5 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m-5 5a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3m5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="10" height="12" viewBox="0 0 10 12" id="icon-arrow-up-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 11V1M1 5l4-4 4 4" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="10" viewBox="0 0 12 10" id="icon-arrow-right-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M1 5h10M7 1l4 4-4 4" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="10" height="12" viewBox="0 0 10 12" id="icon-arrow-down-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 1v10M1 7l4 4 4-4" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="10" viewBox="0 0 12 10" id="icon-arrow-left-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M11 5H1M5 1 1 5l4 4" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="10" height="14" viewBox="0 0 10 14" id="icon-move-to-top-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 3.75V13M1 7.75l4-4 4 4M1 1.5h8" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="14" height="10" viewBox="0 0 14 10" id="icon-move-to-end-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M10.25 5H1M6.25 1l4 4-4 4M12.5 1v8" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="10" height="14" viewBox="0 0 10 14" id="icon-move-to-bottom-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M5 10.25V1M1 6.25l4 4 4-4M1 12.5h8" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="14" height="10" viewBox="0 0 14 10" id="icon-move-to-start-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.75 5H13M7.75 1l-4 4 4 4M1.5 1v8" vector-effect="non-scaling-stroke"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16" id="icon-insert-row-16"><g fill="none"><path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M15.25 2.25h-6a.5.5 0 0 1-.5-.5v-1m0 14.5v-1a.5.5 0 0 1 .5-.5h6m-14.5-8h5c.276 0 .5.183.5.41v3.68c0 .227-.224.41-.5.41h-5M9 8h4.75"></path><path fill="currentColor" fill-rule="evenodd" d="M12 5.845v4.31a.5.5 0 0 0 .827.378l2.487-2.155a.5.5 0 0 0 0-.756l-2.487-2.155a.5.5 0 0 0-.827.378"></path></g></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="4" viewBox="0 0 12 4" id="icon-kebab-horizontal-16"><g fill="currentColor" fill-rule="evenodd" transform="translate(0 .5)"><circle cx="10.75" cy="1.5" r="1.25"></circle><circle cx="6" cy="1.5" r="1.25"></circle><circle cx="1.25" cy="1.5" r="1.25"></circle></g></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="13" height="15" viewBox="0 0 13 15" aria-label="½" id="icon-rating-1-15"> <title>½</title><path transform="translate(0.0, 0)" d="M.25 14.25h1.5L12.25.75h-1.5zm1.5-6.75H3.5V.75H2.04L.25 1.95v1.48l1.5-.93zm5.91 6.75H13v-1.5h-2.5l1.11-.87c.8-.77 1.22-1.5 1.22-2.4 0-1.21-.72-2.07-2.34-2.07-1.6 0-2.6.87-2.68 2.49h1.62c.1-.82.44-1.16.99-1.16.53 0 .8.3.8.82 0 .59-.44 1.17-1.13 1.88L7.66 14z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="14" height="15" viewBox="0 0 14 15" aria-label="★" id="icon-rating-2-15"> <title>★</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="29" height="15" viewBox="0 0 29 15" aria-label="★½" id="icon-rating-3-15"> <title>★½</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16.0, 0)" d="M.25 14.25h1.5L12.25.75h-1.5zm1.5-6.75H3.5V.75H2.04L.25 1.95v1.48l1.5-.93zm5.91 6.75H13v-1.5h-2.5l1.11-.87c.8-.77 1.22-1.5 1.22-2.4 0-1.21-.72-2.07-2.34-2.07-1.6 0-2.6.87-2.68 2.49h1.62c.1-.82.44-1.16.99-1.16.53 0 .8.3.8.82 0 .59-.44 1.17-1.13 1.88L7.66 14z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="30" height="15" viewBox="0 0 30 15" aria-label="★★" id="icon-rating-4-15"> <title>★★</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="45" height="15" viewBox="0 0 45 15" aria-label="★★½" id="icon-rating-5-15"> <title>★★½</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32.0, 0)" d="M.25 14.25h1.5L12.25.75h-1.5zm1.5-6.75H3.5V.75H2.04L.25 1.95v1.48l1.5-.93zm5.91 6.75H13v-1.5h-2.5l1.11-.87c.8-.77 1.22-1.5 1.22-2.4 0-1.21-.72-2.07-2.34-2.07-1.6 0-2.6.87-2.68 2.49h1.62c.1-.82.44-1.16.99-1.16.53 0 .8.3.8.82 0 .59-.44 1.17-1.13 1.88L7.66 14z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="46" height="15" viewBox="0 0 46 15" aria-label="★★★" id="icon-rating-6-15"> <title>★★★</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="61" height="15" viewBox="0 0 61 15" aria-label="★★★½" id="icon-rating-7-15"> <title>★★★½</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(48.0, 0)" d="M.25 14.25h1.5L12.25.75h-1.5zm1.5-6.75H3.5V.75H2.04L.25 1.95v1.48l1.5-.93zm5.91 6.75H13v-1.5h-2.5l1.11-.87c.8-.77 1.22-1.5 1.22-2.4 0-1.21-.72-2.07-2.34-2.07-1.6 0-2.6.87-2.68 2.49h1.62c.1-.82.44-1.16.99-1.16.53 0 .8.3.8.82 0 .59-.44 1.17-1.13 1.88L7.66 14z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="62" height="15" viewBox="0 0 62 15" aria-label="★★★★" id="icon-rating-8-15"> <title>★★★★</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(48, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="77" height="15" viewBox="0 0 77 15" aria-label="★★★★½" id="icon-rating-9-15"> <title>★★★★½</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(48, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(64.0, 0)" d="M.25 14.25h1.5L12.25.75h-1.5zm1.5-6.75H3.5V.75H2.04L.25 1.95v1.48l1.5-.93zm5.91 6.75H13v-1.5h-2.5l1.11-.87c.8-.77 1.22-1.5 1.22-2.4 0-1.21-.72-2.07-2.34-2.07-1.6 0-2.6.87-2.68 2.49h1.62c.1-.82.44-1.16.99-1.16.53 0 .8.3.8.82 0 .59-.44 1.17-1.13 1.88L7.66 14z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="78" height="15" viewBox="0 0 78 15" aria-label="★★★★★" id="icon-rating-10-15"> <title>★★★★★</title><path transform="translate(0, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(16, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(32, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(48, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path><path transform="translate(64, 0)" fill-rule="evenodd" d="M7.89 1.2c-.34-.95-1.47-.92-1.78 0L4.97 5h-3.9C-.05 5-.39 6.15.53 6.85L3.63 9l-1.18 4.11c-.35 1.13.52 1.8 1.44 1.1L7 11.83l3.11 2.38c.92.7 1.79.03 1.44-1.1L10.37 9l3.1-2.15c.92-.7.58-1.85-.54-1.85H9.08z"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="10" height="6" viewBox="0 0 10 6" id="icon-chevron-down-12"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--chevron-stroke-width, 1.5)" vector-effect="non-scaling-stroke" d="M1.25 1 5 5l3.75-4"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="8" viewBox="0 0 12 8" id="icon-chevron-down-16"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="var(--chevron-stroke-width, 1.5)" vector-effect="non-scaling-stroke" d="m1 1.5 4.65 4.65a.5.5 0 0 0 .704.002L11 1.577"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="9" height="18" viewBox="0 0 9 18" id="icon-chevron-right-24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" vector-effect="non-scaling-stroke" d="m1 1 7 8-7 8"></path></svg> <svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="8" viewBox="0 0 8 8" id="icon-x-12"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"><path d="m7.25.75-6.5 6.5M.75.75l6.5 6.5" vector-effect="non-scaling-stroke"></path></g></svg> </div>
+
+
+
+
+
+
+
+
+
+
+
+ 
+
+
+<script>
+var mainMenu = [];
+
+	mainMenu.push({
+		"id": 1,
+		"url": "/sign-in/", 
+		"name": "Sign in",
+		"cssClassCode": "sign-in-menu",
+		"hideWhenSignedIn": true,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": true,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 2,
+		"url": "/create-account/", 
+		"name": "Create account",
+		"cssClassCode": "create-account-menu",
+		"hideWhenSignedIn": true,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 3,
+		"url": "/", 
+		"name": "Home",
+		"cssClassCode": "person-home",
+		"hideWhenSignedIn": true,
+		"hideWhenNotSignedIn": true,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 4,
+		"url": "/activity/", 
+		"name": "Activity",
+		"cssClassCode": "main-nav-activity",
+		"hideWhenSignedIn": false,
+		"hideWhenNotSignedIn": true,
+		"showInMainNavForMobile": false,
+		"tooltip": "Activity",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 5,
+		"url": "/films/", 
+		"name": "Films",
+		"cssClassCode": "films-page main-nav-films",
+		"hideWhenSignedIn": false,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 6,
+		"url": "/lists/", 
+		"name": "Lists",
+		"cssClassCode": "lists-page main-nav-lists",
+		"hideWhenSignedIn": false,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": true
+	});
+
+	mainMenu.push({
+		"id": 7,
+		"url": "/members/", 
+		"name": "Members",
+		"cssClassCode": "main-nav-people",
+		"hideWhenSignedIn": false,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 8,
+		"url": "/journal/", 
+		"name": "Journal",
+		"cssClassCode": "main-nav-journal",
+		"hideWhenSignedIn": false,
+		"hideWhenNotSignedIn": false,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+	mainMenu.push({
+		"id": 9,
+		"url": "/search/", 
+		"name": "Search results",
+		"cssClassCode": "",
+		"hideWhenSignedIn": true,
+		"hideWhenNotSignedIn": true,
+		"showInMainNavForMobile": false,
+		"tooltip": "",
+		"selected": false
+	});
+
+</script>
+
+<header class="site-header js-site-header js-hide-in-app -searchopen" id="header">
+	<div class="site-header-bg"></div>
+	<section>
+		<h1 class="site-logo">
+			
+			
+
+			
+					
+				<svg class="filter" role="presentation">
+					<filter id="lockup-shadow-filter" x="-20%" y="-100%" width="140%" height="300%" color-interpolation-filters="sRGB">
+						<fedropshadow dx="0" dy="2" stdDeviation="8"></fedropshadow>
+					</filter>
+				</svg>
+			
+
+					<a href="https://letterboxd.com/" class="logo replace">Letterboxd — Your life in film</a>
+				
+		</h1>
+		<div class="react-component" data-component-class="NavComponent"><div><nav class="main-nav"><ul class="navitems"><li class="navitem nav-account js-nav-account"><a href="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/#" class="has-icon toggle-menu" style="max-width: 119px;"><span class="icon"></span><span class="avatar -a24" data-js-user-avatar="true"><img alt="example_user" width="24" height="24" src="./edit-page_files/63fb9396efb05953ce63b3180b2a6dad.png"></span>example_user</a><ul class="subnav"><li><a href="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/#" class="has-icon toggle-menu"><span class="icon"></span><span class="avatar -a24" data-js-user-avatar="true"><img alt="example_user" width="24" height="24" src="./edit-page_files/63fb9396efb05953ce63b3180b2a6dad.png"></span>example_user</a></li><li class="divider"><a href="https://letterboxd.com/">Home</a></li><li><a href="https://letterboxd.com/example_user/">Profile</a></li><li><a href="https://letterboxd.com/example_user/films/">Films</a></li><li><a href="https://letterboxd.com/example_user/films/diary/">Diary</a></li><li><a href="https://letterboxd.com/example_user/films/reviews/">Reviews</a></li><li><a href="https://letterboxd.com/example_user/watchlist/">Watchlist</a></li><li><a href="https://letterboxd.com/example_user/lists/">Lists</a></li><li><a href="https://letterboxd.com/example_user/likes/">Likes</a></li><li><a href="https://letterboxd.com/example_user/tags/">Tags</a></li><li><a href="https://letterboxd.com/example_user/following/">Network</a></li><li><a href="https://letterboxd.com/example_user/stats/">Stats</a></li><li class="divider -twocolumns"><a href="https://letterboxd.com/video-store/library">Video Store rentals</a></li><li class="divider"><a href="https://letterboxd.com/settings/">Settings</a></li><li><a href="https://letterboxd.com/settings/subscriptions/">Subscriptions</a></li><li><a href="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/#" data-js-trigger="user.logout" class="ajax-click-action" data-action="/user/logout.do">Sign Out</a></li></ul></li><li class="navitem main-nav-activity lbe-navitem is-tight" id="lbe-nav-btn"><a href="https://letterboxd.com/example_user/#lbe-stats" class="navlink has-icon js-tooltip lbe-nav-link" title="Stats"><span class="lbe-nav-word">Stats</span><span class="lbe-nav-bars" aria-hidden="true"></span></a></li><li class="navitem main-nav-activity"><a href="https://letterboxd.com/activity/" class="navlink has-icon js-tooltip" data-original-title="Activity"><span class="icon"></span><span class="label">Activity</span></a></li><li class="navitem films-page main-nav-films"><a href="https://letterboxd.com/films/" class="navlink has-icon"><span class="icon"></span><span class="label">Films</span></a></li><li class="navitem lists-page main-nav-lists -selected"><a href="https://letterboxd.com/lists/" class="navlink has-icon"><span class="icon"></span><span class="label">Lists</span></a></li><li class="navitem main-nav-people"><a href="https://letterboxd.com/members/" class="navlink has-icon"><span class="icon"></span><span class="label">Members</span></a></li><li class="navitem main-nav-journal"><a href="https://letterboxd.com/journal/" class="navlink has-icon"><span class="icon"></span><span class="label">Journal</span></a></li></ul></nav></div></div>
+
+		
+
+
+
+		
+		
+		
+		<form id="search" class="js-search-form search-form" action="https://letterboxd.com/search/" method="get" autocorrect="off">
+			<input autocomplete="false" name="hidden" type="text" style="display:none;">
+			<fieldset>
+				<label for="search-q" class="hidden">Search:</label>
+				<input type="text" name="q" id="search-q" class="field -borderless" data-lpignore="true" inputmode="search" value="">
+				<input type="submit" value="Search" class="action">
+			</fieldset>
+		</form>
+		
+	</section>
+</header>
+
+
+
+
+
+
+<main id="content" class="site-body">
+	
+
+
+
+
+
+
+
+<div data-component-class="ListEditor" class="react-component list-editor-wrapper" data-list-lid="Zpxis" data-list-url="/example_user/list/my-physical-media-collection/" data-list-version="8" data-list-name="My Physical Media Collection" data-list-description="all the movies i own physical at home" data-list-type="public" data-list-tags="[&quot;mymoviecollection&quot;,&quot;collection&quot;,&quot;bluray&quot;,&quot;4k&quot;,&quot;dvd&quot;,&quot;movies&quot;]" data-initial-list-updates="[]" data-member-lists-url="/example_user/lists/" data-list-import-url="/import/list/"><article class="page-layout-default"><header class="page-header"><h1 class="title-hero -textleft">Edit List</h1></header><div class="body"><section class="list-editor"><form class="layout -initial-hydration-complete" method="post" autocomplete="off" novalidate=""><div class="list-editor-details" aria-labelledby="list-editor-details-heading" role="group"><h3 id="list-editor-details-heading" class="_sr-only">List details</h3><div class="detailscol"><div class="form-row"><label class="has-icon validated" for="frm-list-name"><span class="icon"></span>Name</label><input id="frm-list-name" class="field" type="text" value="My Physical Media Collection" name="name"></div><div class="form-row"><label for="list-tags">Tags</label><p class="form-note note -topnote">Press <kbd>Tab</kbd> to complete, <kbd>Enter</kbd> to create</p><div class="autocomplete-tags"><div class="autocomplete-control"><input id="list-tags" class="field ac_input" autocomplete="off" placeholder="eg. top 10" aria-autocomplete="list" aria-busy="false" aria-expanded="false" aria-haspopup="listbox" role="combobox" type="text" value=""><div role="status" class="_sr-only" aria-live="polite" aria-atomic="true"></div></div><div id="current-tags"><ul class="tags"><li class="tag"><span class="tag-content" title="mymoviecollection">mymoviecollection<button class="delete" type="button" aria-label="Remove mymoviecollection">×</button></span><input readonly="" type="hidden" value="mymoviecollection" name="tag"></li><li class="tag"><span class="tag-content" title="collection">collection<button class="delete" type="button" aria-label="Remove collection">×</button></span><input readonly="" type="hidden" value="collection" name="tag"></li><li class="tag"><span class="tag-content" title="bluray">bluray<button class="delete" type="button" aria-label="Remove bluray">×</button></span><input readonly="" type="hidden" value="bluray" name="tag"></li><li class="tag"><span class="tag-content" title="4k">4k<button class="delete" type="button" aria-label="Remove 4k">×</button></span><input readonly="" type="hidden" value="4k" name="tag"></li><li class="tag"><span class="tag-content" title="dvd">dvd<button class="delete" type="button" aria-label="Remove dvd">×</button></span><input readonly="" type="hidden" value="dvd" name="tag"></li><li class="tag"><span class="tag-content" title="movies">movies<button class="delete" type="button" aria-label="Remove movies">×</button></span><input readonly="" type="hidden" value="movies" name="tag"></li></ul></div></div></div><div class="form-row -sharing"><div class="select-list"><label class="label" for="frm-sharing-policy">Who can view <span class="s icon-14 icon-tip tooltip" title="Only public lists appear on your profile for others" aria-label="Only public lists appear on your profile for others" tabindex="0" role="note"><span class="icon"></span></span></label><select id="frm-sharing-policy" class="select" name="sharing"><option value="Public">Anyone — Public list</option><option value="—" disabled="">—</option><option value="Anyone">Anyone with share link</option><option value="Friends">Friends (people you follow) with share link</option><option value="You">You (private list)</option></select></div></div><div class="form-row -ranktoggle"><label class="option-label -checkbox -default"><input class="checkbox" type="checkbox" value="true" name="numberedList"><i class="substitute"></i>Ranked list<br><span class="note">Show position for each film.</span></label></div></div><div class="detailscol -description"><div class="form-row"><label for="frm-list-description">Description</label><p class="note -topnote allowed-html"><button type="button" aria-expanded="false">Show supported HTML</button></p><textarea id="frm-list-description" name="notes" class="textarea notes-field">all the movies i own physical at home</textarea></div></div></div><div class="list-editor-toolbar-sentinel" aria-hidden="true"></div><div class="list-editor-toolbar" role="toolbar"><div class="cyclorama" aria-hidden="true"><div class="surface"></div><svg class="notchmask" aria-hidden="true" focusable="false"><defs><mask id="list-editor-toolbar-cyclorama-notch" maskContentUnits="userSpaceOnUse"><rect class="base" fill="white"></rect><rect class="main" fill="black"></rect><rect class="flat" fill="black"></rect><circle class="corner -start" fill="black"></circle><circle class="corner -end" fill="black"></circle></mask></defs></svg></div><div class="scrim" aria-hidden="true"><div class="fade"></div><div class="frame"></div></div><div class="layout"><div class="toolbar-group -search"><legend class="_sr-only">Add titles</legend><div class="autocomplete-control"><label for="_root-1r_3_" class="cta button-neue -primary"><span class="label">Add</span></label><input id="_root-1r_3_" class="field ac_input" autocomplete="off" placeholder="Find by name…" aria-label="Add" aria-autocomplete="list" aria-busy="false" aria-expanded="false" aria-haspopup="listbox" role="combobox" type="text" value=""><div role="status" class="_sr-only" aria-live="polite" aria-atomic="true"></div></div><span class="separatorlabel">or</span><button aria-label="Import titles using our CSV format (or exports from IMDb)" class="button-neue js-import-trigger" type="button" data-original-title="Import titles using our CSV format (or exports from IMDb)"><span class="label">Import</span></button></div><div class="toolbar-group -filters"><ul class="view-toggle -large" role="group" aria-label="List editor display mode"><li class="selected"><button type="button" aria-pressed="true" class="replace view-list">Detail View</button></li><li class=""><button type="button" aria-pressed="false" class="replace view-grid">Poster View</button></li></ul><button aria-expanded="false" aria-haspopup="menu" id="_root-1r_8_" class="button-neue sorttrigger -outline" type="button"><span class="label">Sort by</span><span class="symbol -end"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="8" viewBox="0 0 12 8"><use href="#icon-chevron-down-16"></use></svg></span></button></div><div class="toolbar-group -actions"><button aria-label="Delete list" class="button-neue -destructive -outline" type="button"><span class="label">Delete</span></button><a href="https://letterboxd.com/example_user/list/my-physical-media-collection/" class="button-neue"><span class="label">View list</span></a><button disabled="" class="button-neue -primary" type="submit"><span class="label">Save</span></button></div></div></div><div class="list-editor-entries" role="group" aria-labelledby="list-editor-entries-heading" aria-busy="false" style="--list-grid-template-column-count: 10; --list-number-max-characters: 3; --sticky-overlay-offset: -269.9765625px;"><h3 id="list-editor-entries-heading" class="_sr-only">List entries</h3><div class="entry-list-edge-sentinel -top" aria-hidden="true"></div><div data-state="loaded" class="status-indicator -stacked loadingstatus -rehydrating"><div class="layout"><div data-state="loaded" class="ywFdjW_overlay lb-spinner-wrapper"><div class="brand-spinner ywFdjW_spinner" style="width: 16px; height: 16px;"><div class="body ywFdjW_body"></div></div></div></div></div><div role="list" class="entry-list -list -visible" aria-label="List entries" style="height: 51798px;"><div class="surface" aria-hidden="true"></div><div class="draghandlegutter" aria-hidden="true"></div><div class="listitem" data-lid="1alk" style="width: 948px; translate: 0px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Casino Royale (2006)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:27809"><img width="110" height="165" alt="Poster for Casino Royale (2006)" class="image" loading="eager" draggable="false" src="./edit-page_files/zlWBxz2pTA9p45kUTrI8AQiKrHm-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/qb/if/j8/jr/zlWBxz2pTA9p45kUTrI8AQiKrHm-0-220-0-330-crop.jpg?v=c06add9fe8 2x"><span class="frame"><span class="frame-title">Casino Royale (2006)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/casino-royale-2006/" draggable="false">Casino Royale</a></h2><span class="releasedate">2006</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Casino Royale (2006)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1Vs8" style="width: 948px; translate: 0px 89px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Quantum of Solace (2008)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_l_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:45918"><img width="110" height="165" alt="Poster for Quantum of Solace (2008)" class="image" loading="eager" draggable="false" src="./edit-page_files/45918-quantum-of-solace-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/4/5/9/1/8/45918-quantum-of-solace-0-220-0-330-crop.jpg?v=0f9d245225 2x"><span class="frame"><span class="frame-title">Quantum of Solace (2008)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/quantum-of-solace/" draggable="false">Quantum of Solace</a></h2><span class="releasedate">2008</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Quantum of Solace (2008)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="17Fc" style="width: 948px; translate: 0px 178px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Skyfall (2012)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_p_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:26779"><img width="110" height="165" alt="Poster for Skyfall (2012)" class="image" loading="eager" draggable="false" src="./edit-page_files/bwCC7klDpDcVtEXDK74vDzXLyeF-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/5j/ag/wy/k3/bwCC7klDpDcVtEXDK74vDzXLyeF-0-220-0-330-crop.jpg?v=3241094b0a 2x"><span class="frame"><span class="frame-title">Skyfall (2012)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/skyfall/" draggable="false">Skyfall</a></h2><span class="releasedate">2012</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Skyfall (2012)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="6bXY" style="width: 948px; translate: 0px 267px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Spectre (2015)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_t_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:147597"><img width="110" height="165" alt="Poster for Spectre (2015)" class="image" loading="eager" draggable="false" src="./edit-page_files/1o9prR1gAZdF9KpxH4qneJ3Rglf-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/z4/ic/gk/3h/1o9prR1gAZdF9KpxH4qneJ3Rglf-0-220-0-330-crop.jpg?v=bee769afd4 2x"><span class="frame"><span class="frame-title">Spectre (2015)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/spectre-2015/" draggable="false">Spectre</a></h2><span class="releasedate">2015</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Spectre (2015)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2beQ" style="width: 948px; translate: 0px 356px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Twelve Monkeys (1995)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_11_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51986"><img width="110" height="165" alt="Poster for Twelve Monkeys (1995)" class="image" loading="eager" draggable="false" src="./edit-page_files/6Sj9wDu3YugthXsU0Vry5XFAZGg-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/gx/5a/fn/12/6Sj9wDu3YugthXsU0Vry5XFAZGg-0-220-0-330-crop.jpg?v=f6da1ec950 2x"><span class="frame"><span class="frame-title">Twelve Monkeys (1995)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/twelve-monkeys/" draggable="false">Twelve Monkeys</a></h2><span class="releasedate">1995</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Twelve Monkeys (1995)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1skk" style="width: 948px; translate: 0px 445px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Inception (2010)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_15_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:34722"><img width="110" height="165" alt="Poster for Inception (2010)" class="image" loading="eager" draggable="false" src="./edit-page_files/inception-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/sv/95/s9/4j/inception-0-220-0-330-crop.jpg?v=30d7224316 2x"><span class="frame"><span class="frame-title">Inception (2010)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/inception/" draggable="false">Inception</a></h2><span class="releasedate">2010</span><div class="stars"><svg xmlns="http://www.w3.org/2000/svg" role="graphics-symbol" class="glyph -rating" width="61" height="15" viewBox="0 0 61 15" aria-label="★★★½"><use href="#icon-rating-7-15"></use></svg></div></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Inception (2010)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="28XI" style="width: 948px; translate: 0px 534px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 300 (2006)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_19_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51111"><img width="110" height="165" alt="Poster for 300 (2006)" class="image" loading="eager" draggable="false" src="./edit-page_files/51111-300-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/1/1/1/1/51111-300-0-220-0-330-crop.jpg?v=84df44bf2e 2x"><span class="frame"><span class="frame-title">300 (2006)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/300/" draggable="false">300</a></h2><span class="releasedate">2006</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 300 (2006)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="xaC" style="width: 948px; translate: 0px 623px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 300: Rise of an Empire (2014)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_1d_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:12751"><img width="110" height="165" alt="Poster for 300: Rise of an Empire (2014)" class="image" loading="eager" draggable="false" src="./edit-page_files/12751-300-rise-of-an-empire-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/1/2/7/5/1/12751-300-rise-of-an-empire-0-220-0-330-crop.jpg?v=836ee4ea88 2x"><span class="frame"><span class="frame-title">300: Rise of an Empire (2014)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/300-rise-of-an-empire/" draggable="false">300: Rise of an Empire</a></h2><span class="releasedate">2014</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 300: Rise of an Empire (2014)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="eaq6" style="width: 948px; translate: 0px 712px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 47 Meters Down (2017)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_1h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:337665"><img width="110" height="165" alt="Poster for 47 Meters Down (2017)" class="image" loading="eager" draggable="false" src="./edit-page_files/54OHR2rRj4ZYAbeygmylDnYEpii-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/64/k9/qb/9o/54OHR2rRj4ZYAbeygmylDnYEpii-0-220-0-330-crop.jpg?v=3d704cecd8 2x"><span class="frame"><span class="frame-title">47 Meters Down (2017)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/47-meters-down/" draggable="false">47 Meters Down</a></h2><span class="releasedate">2017</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 47 Meters Down (2017)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="hflG" style="width: 948px; translate: 0px 801px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 47 Meters Down: Uncaged (2019)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_1l_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:411058"><img width="110" height="165" alt="Poster for 47 Meters Down: Uncaged (2019)" class="image" loading="eager" draggable="false" src="./edit-page_files/411058-47-meters-down-uncaged-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/4/1/1/0/5/8/411058-47-meters-down-uncaged-0-220-0-330-crop.jpg?v=2694c9865a 2x"><span class="frame"><span class="frame-title">47 Meters Down: Uncaged (2019)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/47-meters-down-uncaged/" draggable="false">47 Meters Down: Uncaged</a></h2><span class="releasedate">2019</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 47 Meters Down: Uncaged (2019)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="Jk" style="width: 948px; translate: 0px 890px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 47 Ronin (2013)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_1p_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:281"><img width="110" height="165" alt="Poster for 47 Ronin (2013)" class="image" loading="eager" draggable="false" src="./edit-page_files/4D5LM8BRdWuBQXSjLh1iAddchdM-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/7q/cu/fc/rt/4D5LM8BRdWuBQXSjLh1iAddchdM-0-220-0-330-crop.jpg?v=fd1bd4de94 2x"><span class="frame"><span class="frame-title">47 Ronin (2013)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/47-ronin-2013/" draggable="false">47 Ronin</a></h2><span class="releasedate">2013</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 47 Ronin (2013)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2bew" style="width: 948px; translate: 0px 979px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder 8 Mile (2002)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_1t_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51984"><img width="110" height="165" alt="Poster for 8 Mile (2002)" class="image" loading="eager" draggable="false" src="./edit-page_files/dXzTrKwpbLpCqn8O70FUUhNbYQT-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/sx/ew/do/rx/dXzTrKwpbLpCqn8O70FUUhNbYQT-0-220-0-330-crop.jpg?v=c5c2812b92 2x"><span class="frame"><span class="frame-title">8 Mile (2002)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/8-mile/" draggable="false">8 Mile</a></h2><span class="releasedate">2002</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete 8 Mile (2002)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1ZXa" style="width: 948px; translate: 0px 1068px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Taken (2008)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_21_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:47648"><img width="110" height="165" alt="Poster for Taken (2008)" class="image" loading="eager" draggable="false" src="./edit-page_files/47648-taken-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/4/7/6/4/8/47648-taken-0-220-0-330-crop.jpg?v=e4d86bfd68 2x"><span class="frame"><span class="frame-title">Taken (2008)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/taken/" draggable="false">Taken</a></h2><span class="releasedate">2008</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Taken (2008)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2Qu6" style="width: 948px; translate: 0px 1157px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder A Lonely Place to Die (2011)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_25_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:67841"><img width="110" height="165" alt="Poster for A Lonely Place to Die (2011)" class="image" loading="eager" draggable="false" src="./edit-page_files/67841-a-lonely-place-to-die-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/6/7/8/4/1/67841-a-lonely-place-to-die-0-220-0-330-crop.jpg?v=c35fdf32ce 2x"><span class="frame"><span class="frame-title">A Lonely Place to Die (2011)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/a-lonely-place-to-die/" draggable="false">A Lonely Place to Die</a></h2><span class="releasedate">2011</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete A Lonely Place to Die (2011)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2BCa" style="width: 948px; translate: 0px 1246px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Act of Valor (2012)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_29_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:62125"><img width="110" height="165" alt="Poster for Act of Valor (2012)" class="image" loading="eager" draggable="false" src="./edit-page_files/62125-act-of-valor-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/6/2/1/2/5/62125-act-of-valor-0-220-0-330-crop.jpg?v=5fcf9c9054 2x"><span class="frame"><span class="frame-title">Act of Valor (2012)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/act-of-valor/" draggable="false">Act of Valor</a></h2><span class="releasedate">2012</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Act of Valor (2012)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2bdo" style="width: 948px; translate: 0px 1335px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder American History X (1998)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_2d_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51977"><img width="110" height="165" alt="Poster for American History X (1998)" class="image" loading="eager" draggable="false" src="./edit-page_files/w16MygFtasBBVfCJZQwsuwyKksc-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/ob/wg/lb/jd/w16MygFtasBBVfCJZQwsuwyKksc-0-220-0-330-crop.jpg?v=96eb689ac7 2x"><span class="frame"><span class="frame-title">American History X (1998)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/american-history-x/" draggable="false">American History X</a></h2><span class="releasedate">1998</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete American History X (1998)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2qH4" style="width: 948px; translate: 0px 1424px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder American Reunion (2012)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_2h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:57927"><img width="110" height="165" alt="Poster for American Reunion (2012)" class="image" loading="eager" draggable="false" src="./edit-page_files/57927-american-reunion-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/7/9/2/7/57927-american-reunion-0-220-0-330-crop.jpg?v=073e340e2b 2x"><span class="frame"><span class="frame-title">American Reunion (2012)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/american-reunion/" draggable="false">American Reunion</a></h2><span class="releasedate">2012</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete American Reunion (2012)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="41IK" style="width: 948px; translate: 0px 1513px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Assassin's Creed (2016)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_2l_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:95993"><img width="110" height="165" alt="Poster for Assassin's Creed (2016)" class="image" loading="eager" draggable="false" src="./edit-page_files/tIKFBxBZhSXpIITiiB5Ws8VGXjt-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/r9/9y/rj/rt/tIKFBxBZhSXpIITiiB5Ws8VGXjt-0-220-0-330-crop.jpg?v=9b413b0208 2x"><span class="frame"><span class="frame-title">Assassin's Creed (2016)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/assassins-creed/" draggable="false">Assassin’s Creed</a></h2><span class="releasedate">2016</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Assassin's Creed (2016)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2TSg" style="width: 948px; translate: 0px 1602px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder After Earth (2013)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_2p_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:69144"><img width="110" height="165" alt="Poster for After Earth (2013)" class="image" loading="eager" draggable="false" src="./edit-page_files/prcvanHwzPad6VyLsTFwey6wpc7-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/bl/4k/vy/gv/prcvanHwzPad6VyLsTFwey6wpc7-0-220-0-330-crop.jpg?v=f2ea1c8805 2x"><span class="frame"><span class="frame-title">After Earth (2013)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/after-earth/" draggable="false">After Earth</a></h2><span class="releasedate">2013</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete After Earth (2013)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1Efm" style="width: 948px; translate: 0px 1691px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Avatar (2009)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_2t_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:39304"><img width="110" height="165" alt="Poster for Avatar (2009)" class="image" loading="eager" draggable="false" src="./edit-page_files/b7nR3eKeTOwHPKmDLUWunIGasKo-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/1p/mh/li/l2/b7nR3eKeTOwHPKmDLUWunIGasKo-0-220-0-330-crop.jpg?v=0bb5ec98ec 2x"><span class="frame"><span class="frame-title">Avatar (2009)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/avatar/" draggable="false">Avatar</a></h2><span class="releasedate">2009</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Avatar (2009)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1dHS" style="width: 948px; translate: 0px 1780px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder The A-Team (2010)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_31_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:29102"><img width="110" height="165" alt="Poster for The A-Team (2010)" class="image" loading="eager" draggable="false" src="./edit-page_files/eMwotYpkcE42lGlaoCpPFaolvst-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/20/0p/fd/1u/eMwotYpkcE42lGlaoCpPFaolvst-0-220-0-330-crop.jpg?v=4f72faeb74 2x"><span class="frame"><span class="frame-title">The A-Team (2010)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/the-a-team/" draggable="false">The A-Team</a></h2><span class="releasedate">2010</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete The A-Team (2010)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="28yy" style="width: 948px; translate: 0px 1869px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Apocalypto (2006)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_35_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:50955"><img width="110" height="165" alt="Poster for Apocalypto (2006)" class="image" loading="eager" draggable="false" src="./edit-page_files/50955-apocalypto-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/0/9/5/5/50955-apocalypto-0-220-0-330-crop.jpg?v=a8148e5e1d 2x"><span class="frame"><span class="frame-title">Apocalypto (2006)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/apocalypto/" draggable="false">Apocalypto</a></h2><span class="releasedate">2006</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Apocalypto (2006)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="ePzI" style="width: 948px; translate: 0px 1958px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Ad Astra (2019)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_39_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:353485"><img width="110" height="165" alt="Poster for Ad Astra (2019)" class="image" loading="eager" draggable="false" src="./edit-page_files/353485-ad-astra-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/3/5/3/4/8/5/353485-ad-astra-0-220-0-330-crop.jpg?v=a4302e46ef 2x"><span class="frame"><span class="frame-title">Ad Astra (2019)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/ad-astra-2019/" draggable="false">Ad Astra</a></h2><span class="releasedate">2019</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Ad Astra (2019)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="205e" style="width: 948px; translate: 0px 2047px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Ali (2001)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_3d_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:47698"><img width="110" height="165" alt="Poster for Ali (2001)" class="image" loading="eager" draggable="false" src="./edit-page_files/kRYB6og6w5rPsp9hvqjrrvJR5PK-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/6h/c8/fh/04/kRYB6og6w5rPsp9hvqjrrvJR5PK-0-220-0-330-crop.jpg?v=163116b654 2x"><span class="frame"><span class="frame-title">Ali (2001)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/ali/" draggable="false">Ali</a></h2><span class="releasedate">2001</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Ali (2001)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2czU" style="width: 948px; translate: 0px 2136px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Argo (2012)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_3h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:52501"><img width="110" height="165" alt="Poster for Argo (2012)" class="image" loading="eager" draggable="false" src="./edit-page_files/PHf0KsjBWMmxjf_1_m-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/vx/tj/jr/as/PHf0KsjBWMmxjf_1_m-0-220-0-330-crop.jpg?v=84217647a3 2x"><span class="frame"><span class="frame-title">Argo (2012)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/argo/" draggable="false">Argo</a></h2><span class="releasedate">2012</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Argo (2012)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="Grji" style="width: 948px; translate: 0px 2225px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder In the Grey (2026)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_3l_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:1011476"><img width="110" height="165" alt="Poster for In the Grey (2026)" class="image" loading="eager" draggable="false" src="./edit-page_files/1011476-in-the-grey-2026-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/1/0/1/1/4/7/6/1011476-in-the-grey-2026-0-220-0-330-crop.jpg?v=6e94d4dabf 2x"><span class="frame"><span class="frame-title">In the Grey (2026)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/in-the-grey-2026/" draggable="false">In the Grey</a></h2><span class="releasedate">2026</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete In the Grey (2026)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2awY" style="width: 948px; translate: 0px 2314px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Alien (1979)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_3p_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51714"><img width="110" height="165" alt="Poster for Alien (1979)" class="image" loading="eager" draggable="false" src="./edit-page_files/bg7K6VtUG7Ew70gQj6SSroD5d4R-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/8v/f1/qw/aa/bg7K6VtUG7Ew70gQj6SSroD5d4R-0-220-0-330-crop.jpg?v=a932f9e98e 2x"><span class="frame"><span class="frame-title">Alien (1979)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/alien/" draggable="false">Alien</a></h2><span class="releasedate">1979</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Alien (1979)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="29PA" style="width: 948px; translate: 0px 2403px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Aliens (1986)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_3t_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51445"><img width="110" height="165" alt="Poster for Aliens (1986)" class="image" loading="eager" draggable="false" src="./edit-page_files/51445-aliens-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/1/4/4/5/51445-aliens-0-220-0-330-crop.jpg?v=6c62918bdd 2x"><span class="frame"><span class="frame-title">Aliens (1986)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/aliens/" draggable="false">Aliens</a></h2><span class="releasedate">1986</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Aliens (1986)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="20zS" style="width: 948px; translate: 0px 2492px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Alien³ (1992)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_41_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:47888"><img width="110" height="165" alt="Poster for Alien³ (1992)" class="image" loading="eager" draggable="false" src="./edit-page_files/47888-alien-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/4/7/8/8/8/47888-alien-0-220-0-330-crop.jpg?v=8b2645e0e9 2x"><span class="frame"><span class="frame-title">Alien³ (1992)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/alien-3/" draggable="false">Alien³</a></h2><span class="releasedate">1992</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Alien³ (1992)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="20zI" style="width: 948px; translate: 0px 2581px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Alien Resurrection (1997)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_45_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:47887"><img width="110" height="165" alt="Poster for Alien Resurrection (1997)" class="image" loading="eager" draggable="false" src="./edit-page_files/47887-alien-resurrection-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/4/7/8/8/7/47887-alien-resurrection-0-220-0-330-crop.jpg?v=2b6009c350 2x"><span class="frame"><span class="frame-title">Alien Resurrection (1997)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/alien-resurrection/" draggable="false">Alien Resurrection</a></h2><span class="releasedate">1997</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Alien Resurrection (1997)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2atU" style="width: 948px; translate: 0px 2670px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder AVP: Alien vs. Predator (2004)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_49_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51695"><img width="110" height="165" alt="Poster for AVP: Alien vs. Predator (2004)" class="image" loading="eager" draggable="false" src="./edit-page_files/51695-avp-alien-vs-predator-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/1/6/9/5/51695-avp-alien-vs-predator-0-220-0-330-crop.jpg?v=dd4739e484 2x"><span class="frame"><span class="frame-title">AVP: Alien vs. Predator (2004)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/avp-alien-vs-predator/" draggable="false">AVP: Alien vs. Predator</a></h2><span class="releasedate">2004</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete AVP: Alien vs. Predator (2004)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2ans" style="width: 948px; translate: 0px 2759px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Aliens vs Predator: Requiem (2007)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_4d_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51655"><img width="110" height="165" alt="Poster for Aliens vs Predator: Requiem (2007)" class="image" loading="eager" draggable="false" src="./edit-page_files/51655-avpr-aliens-vs-predator-requiem-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/1/6/5/5/51655-avpr-aliens-vs-predator-requiem-0-220-0-330-crop.jpg?v=66f95f9f36 2x"><span class="frame"><span class="frame-title">Aliens vs Predator: Requiem (2007)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/aliens-vs-predator-requiem/" draggable="false">Aliens vs Predator: Requiem</a></h2><span class="releasedate">2007</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Aliens vs Predator: Requiem (2007)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="49UY" style="width: 948px; translate: 0px 2848px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Alien: Covenant (2017)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_4h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:99144"><img width="110" height="165" alt="Poster for Alien: Covenant (2017)" class="image" loading="eager" draggable="false" src="./edit-page_files/99144-alien-covenant-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/9/9/1/4/4/99144-alien-covenant-0-220-0-330-crop.jpg?v=8cbd31946f 2x"><span class="frame"><span class="frame-title">Alien: Covenant (2017)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/alien-covenant/" draggable="false">Alien: Covenant</a></h2><span class="releasedate">2017</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Alien: Covenant (2017)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="1xFW" style="width: 948px; translate: 0px 2937px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder The Avengers (2012)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_4l_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:36778"><img width="110" height="165" alt="Poster for The Avengers (2012)" class="image" loading="eager" draggable="false" src="./edit-page_files/36778-the-avengers-2012-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/3/6/7/7/8/36778-the-avengers-2012-0-220-0-330-crop.jpg?v=d0e2add158 2x"><span class="frame"><span class="frame-title">The Avengers (2012)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/the-avengers-2012/" draggable="false">The Avengers</a></h2><span class="releasedate">2012</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete The Avengers (2012)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="9vEe" style="width: 948px; translate: 0px 3026px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Avengers: Infinity War (2018)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_4p_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:226661"><img width="110" height="165" alt="Poster for Avengers: Infinity War (2018)" class="image" loading="eager" draggable="false" src="./edit-page_files/226661-avengers-infinity-war-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/2/2/6/6/6/1/226661-avengers-infinity-war-0-220-0-330-crop.jpg?v=8b35f60c0c 2x"><span class="frame"><span class="frame-title">Avengers: Infinity War (2018)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/avengers-infinity-war/" draggable="false">Avengers: Infinity War</a></h2><span class="releasedate">2018</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Avengers: Infinity War (2018)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="3qi6" style="width: 948px; translate: 0px 3115px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Avengers: Age of Ultron (2015)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_4t_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:81605"><img width="110" height="165" alt="Poster for Avengers: Age of Ultron (2015)" class="image" loading="eager" draggable="false" src="./edit-page_files/81605-avengers-age-of-ultron-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/8/1/6/0/5/81605-avengers-age-of-ultron-0-220-0-330-crop.jpg?v=d315efaff1 2x"><span class="frame"><span class="frame-title">Avengers: Age of Ultron (2015)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/avengers-age-of-ultron/" draggable="false">Avengers: Age of Ultron</a></h2><span class="releasedate">2015</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Avengers: Age of Ultron (2015)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="blDk" style="width: 948px; translate: 0px 3204px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Atomic Blonde (2017)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_51_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:270477"><img width="110" height="165" alt="Poster for Atomic Blonde (2017)" class="image" loading="eager" draggable="false" src="./edit-page_files/270477-atomic-blonde-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/2/7/0/4/7/7/270477-atomic-blonde-0-220-0-330-crop.jpg?v=97fb76a7d4 2x"><span class="frame"><span class="frame-title">Atomic Blonde (2017)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/atomic-blonde/" draggable="false">Atomic Blonde</a></h2><span class="releasedate">2017</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Atomic Blonde (2017)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="eSjy" style="width: 948px; translate: 0px 3293px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Aladdin (2019)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_55_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:354538"><img width="110" height="165" alt="Poster for Aladdin (2019)" class="image" loading="eager" draggable="false" src="./edit-page_files/354538-aladdin-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/3/5/4/5/3/8/354538-aladdin-0-220-0-330-crop.jpg?v=b0c1f0cc74 2x"><span class="frame"><span class="frame-title">Aladdin (2019)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/aladdin-2019/" draggable="false">Aladdin</a></h2><span class="releasedate">2019</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Aladdin (2019)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="e0rS" style="width: 948px; translate: 0px 3382px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Alita: Battle Angel (2019)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_59_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:333832"><img width="110" height="165" alt="Poster for Alita: Battle Angel (2019)" class="image" loading="eager" draggable="false" src="./edit-page_files/333832-alita-battle-angel-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/3/3/3/8/3/2/333832-alita-battle-angel-0-220-0-330-crop.jpg?v=6aacab4c13 2x"><span class="frame"><span class="frame-title">Alita: Battle Angel (2019)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/alita-battle-angel/" draggable="false">Alita: Battle Angel</a></h2><span class="releasedate">2019</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Alita: Battle Angel (2019)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="28Vs" style="width: 948px; translate: 0px 3471px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder American Psycho (2000)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_5d_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51097"><img width="110" height="165" alt="Poster for American Psycho (2000)" class="image" loading="eager" draggable="false" src="./edit-page_files/ecoY7zJL6Ub3URP1oPhPfGflEjV-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/sm/upload/5b/u9/av/il/ecoY7zJL6Ub3URP1oPhPfGflEjV-0-220-0-330-crop.jpg?v=8126850315 2x"><span class="frame"><span class="frame-title">American Psycho (2000)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/american-psycho/" draggable="false">American Psycho</a></h2><span class="releasedate">2000</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete American Psycho (2000)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div><div class="listitem" data-lid="2aIU" style="width: 948px; translate: 0px 3560px;" draggable="true"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><button aria-label="Reorder Batman (1989)" aria-expanded="false" aria-haspopup="menu" id="_root-1r_5h_" class="button-neue positionmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="8" height="14" viewBox="0 0 8 14"><use href="#icon-grabber-16"></use></svg></span></button><div class="listnumber -hidden"></div><div class="poster film-poster" data-production-uid="film:51788"><img width="110" height="165" alt="Poster for Batman (1989)" class="image" loading="eager" draggable="false" src="./edit-page_files/51788-batman-0-110-0-165-crop.jpg" srcset="https://a.ltrbxd.com/resized/film-poster/5/1/7/8/8/51788-batman-0-220-0-330-crop.jpg?v=368ed6db7a 2x"><span class="frame"><span class="frame-title">Batman (1989)</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/film/batman-1989/" draggable="false">Batman</a></h2><span class="releasedate">1989</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Batman (1989)" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div></div><section class="entrystatus empty-block -centered -no-border"><div class="body"><div class="body-text -small -reset"><h2 class="heading title-2">Your list is empty</h2><p>Get started by <strong>adding titles</strong> above.</p></div></div></section><div class="entry-list-edge-sentinel -bottom" aria-hidden="true"></div><div class="measure" aria-hidden="true"><div class="entry-list -list"><div class="listitem -measuring"><div class="list-editor-entry -detailed"><div class="draghandle" aria-hidden="true"></div><div class="listnumber -hidden"></div><div class="poster film-poster no-poster" data-production-uid="dummy"><img width="110" height="165" alt="Poster for Film" class="image" loading="eager" draggable="false" src="./edit-page_files/empty-poster-110.png"><span class="frame"><span class="frame-title">Film</span></span></div><div class="details"><header class="inline-production-masthead -full -linked -truncate -film -medium title"><div class="topline"><h2 class="primaryname"><a href="https://letterboxd.com/link/" draggable="false">Film</a></h2><span class="releasedate">2000</span></div></header></div><div class="noteaction"><button class="button-neue action -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="16" height="16" viewBox="0 0 16 16"><use href="#icon-pencil-16"></use></svg></span><span class="label">Add note</span></button></div><div class="remove"><button aria-label="Delete Film" class="button-neue action -destructive -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="16" viewBox="0 0 12 16"><use href="#icon-trash-16"></use></svg></span></button></div></div></div></div><div class="entry-list -grid -layout"><div class="listitem -measuring"><div class="list-editor-entry -postered"><div class="draghandle" aria-hidden="true"></div><div class="listnumber -hidden"></div><div class="poster film-poster no-poster" data-production-uid="dummy"><img width="110" height="165" alt="Poster for Film" class="image" loading="eager" draggable="false" src="./edit-page_files/empty-poster-110.png"><span class="frame"><span class="frame-title">Film</span></span></div><button aria-label="Actions for Film" aria-expanded="false" aria-haspopup="menu" id="_root-1r_d_" class="button-neue actionsmenu -text -small" type="button"><span class="symbol -start"><svg xmlns="http://www.w3.org/2000/svg" role="presentation" class="glyph" width="12" height="4" viewBox="0 0 12 4"><use href="#icon-kebab-horizontal-16"></use></svg></span></button></div></div></div></div></div></form><div role="status" class="_sr-only" aria-live="polite" aria-atomic="true">582 entries in list</div></section></div></article></div>
+
+
+
+
+
+
+
+
+	
+
+	
+
+	</main> 
+
+
+
+	<footer id="page-footer" class="page-footer js-page-footer js-hide-in-app" data-theme="panel no-background">
+		<div class="content-wrap">
+			
+				<nav class="footer-nav js-footer-nav">
+					<ul>
+						<li><a href="https://letterboxd.com/about/">About</a></li>
+						<li class="js-hide-in-app"><a href="https://letterboxd.com/pro/">Pro</a></li>
+						<li><a href="https://letterboxd.com/journal/">News</a></li>
+						<li><a href="https://letterboxd.com/apps/">Apps</a></li>
+						<li><a href="https://support.letterboxd.com/" target="_blank">Help</a></li>
+						<li><a href="https://letterboxd.com/year-in-review/">Year in Review</a></li>
+						
+
+
+						<li><a href="https://letterboxd.com/gift-guide/">Gifts</a></li>
+						<li><a href="https://letterboxd.com/api-beta/">API</a></li>
+						<li><a href="https://letterboxd.com/contact/">Contact</a></li>
+					</ul>
+				</nav>
+	
+
+			<div class="socials">
+				<nav class="social-service-list -inline">
+					<div class="listitem -icononly">
+						<a class="trigger tooltip" href="https://www.instagram.com/letterboxd" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on Instagram">
+							<svg class="glyph" aria-hidden="true" role="presentation" width="20" height="20" xmlns="http://www.w3.org/2000/svg"><path d="M14.12.06c1.07.05 1.8.22 2.43.46.66.26 1.21.6 1.77 1.16.56.55.9 1.11 1.15 1.77.25.63.42 1.36.47 2.43.04.94.06 1.32.06 3.3v1.37c0 1.54 0 2.19-.03 2.77v.22l-.03.58a7.34 7.34 0 0 1-.47 2.43 4.9 4.9 0 0 1-1.15 1.77 4.9 4.9 0 0 1-1.77 1.16c-.64.24-1.36.41-2.43.46l-.61.03h-.23c-.5.02-1.06.03-2.21.03H9.2c-2 0-2.37-.02-3.32-.06a7.34 7.34 0 0 1-2.43-.46 4.9 4.9 0 0 1-1.77-1.16 4.9 4.9 0 0 1-1.16-1.77 7.34 7.34 0 0 1-.46-2.43l-.03-.61v-.2A60.9 60.9 0 0 1 0 11.5V8.75C0 7.7.01 7.17.03 6.7v-.2l.03-.61C.1 4.8.28 4.08.52 3.45a4.9 4.9 0 0 1 1.16-1.77A4.9 4.9 0 0 1 3.45.52 7.34 7.34 0 0 1 5.88.06l.61-.03h.2C7.12 0 7.6 0 8.5 0h2.74c1.62 0 2 .02 2.88.06ZM11.02 2H8.97c-1.7 0-2.05.02-2.92.06a5.4 5.4 0 0 0-1.82.33c-.45.18-.78.39-1.12.73-.34.34-.55.67-.73 1.12-.13.35-.3.86-.33 1.82C2.02 6.93 2 7.29 2 8.98v2.04c0 1.7.02 2.05.06 2.92.04.95.2 1.47.33 1.81.18.46.39.78.73 1.13.34.34.67.55 1.12.73.35.13.86.29 1.82.33.83.04 1.2.05 2.7.06h2.47c1.51 0 1.87-.02 2.71-.06a5.4 5.4 0 0 0 1.81-.33c.46-.18.78-.4 1.12-.73.35-.35.56-.67.73-1.13.14-.34.3-.86.34-1.8a49 49 0 0 0 .06-2.72V8.77a49 49 0 0 0-.06-2.71 5.4 5.4 0 0 0-.34-1.82 3.02 3.02 0 0 0-.73-1.12 3.02 3.02 0 0 0-1.12-.73 5.4 5.4 0 0 0-1.81-.33c-.88-.04-1.23-.06-2.93-.06ZM10 4.86a5.14 5.14 0 1 1 0 10.28 5.14 5.14 0 0 1 0-10.28ZM10 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6Zm5.25-3.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z"></path></svg>
+							<span class="label">Instagram</span>
+						</a>
+					</div>
+
+					
+						<div class="listitem -icononly">
+							<a class="trigger tooltip" href="https://www.threads.net/@letterboxd" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on Threads">
+								<svg class="glyph" aria-hidden="true" role="presentation" xmlns="http://www.w3.org/2000/svg" width="16" height="18"><path fill-rule="nonzero" d="M8.1 0c2.8 0 4.9.9 6.3 2.6.7.9 1.3 1.9 1.6 3v.1l-1.6.4c-.3-1-.7-1.8-1.3-2.4-1.1-1.3-2.8-2-5-2-2.1 0-3.8.7-4.9 2-1 1.2-1.5 3-1.5 5.3s.5 4 1.5 5.3c1.1 1.3 2.8 2 5 2 1.9 0 3.2-.4 4.3-1.5 1-1 1.3-2.4.8-3.5-.2-.5-.6-1-1.1-1.2-.2 1-.5 1.7-1 2.3-.7.8-1.6 1.3-2.8 1.3-1 .1-1.8-.1-2.5-.6A2.8 2.8 0 0 1 4.5 11C4.5 9 6 7.8 8.2 7.6l2.3.1c-.1-.5-.3-.9-.6-1.2-.4-.4-1-.6-1.7-.7-.9 0-1.6.3-2 1H6L4.7 6a4 4 0 0 1 3.5-1.7c2.3 0 3.8 1.4 4 3.8v.2h.2v.1c1.2.5 2 1.3 2.4 2.3.8 1.7.5 3.8-1.1 5.4A7.4 7.4 0 0 1 8 18c-2.7 0-4.8-1-6.2-2.6A10 10 0 0 1 0 9c0-2.7.7-4.8 2-6.4C3.2 1 5.3 0 8 0ZM9 9.3h-.6c-1.4 0-2.1.7-2 1.5 0 .8.9 1.3 2 1.3.6 0 1-.2 1.4-.5.4-.4.7-1 .8-2v-.2A8 8 0 0 0 9 9.3h-.1Z"></path></svg>
+								<span class="label">Threads</span>
+							</a>
+						</div>
+					
+
+					<div class="listitem -icononly">
+						<a class="trigger tooltip" href="https://x.com/letterboxd" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on X">
+							<svg class="glyph" aria-hidden="true" role="presentation" xmlns="http://www.w3.org/2000/svg" width="17" height="17"><path fill-rule="nonzero" d="m5.4 0 4 6 5-6h2.1l-.3.4-5.9 6.8 6.5 9.5.2.3h-5.3l-4.3-6.3L2 16.9 2 17H0l.3-.4 6.2-7.2L.3.4 0 0h5.3Zm-1 1.5H2.9l4.9 7 .6.9 4.3 6.1h1.6l-5-7.3-.7-.9-4-5.8Z"></path></svg>
+							<span class="label">X</span>
+						</a>
+					</div>
+
+					
+						<div class="listitem -icononly">
+							<a class="trigger tooltip" href="https://bsky.app/profile/letterboxd.social" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on Bluesky">
+								<svg class="glyph" aria-hidden="true" role="presentation" xmlns="http://www.w3.org/2000/svg" width="19" height="17"><path fill="#000" fill-rule="nonzero" d="M4.15 1.14C6.34 2.81 8.7 6.18 9.56 7.98c.87-1.8 3.23-5.17 5.42-6.84 1.58-1.2 4.14-2.12 4.14.83 0 .59-.33 4.95-.53 5.66-.68 2.46-3.17 3.1-5.38 2.71 3.87.67 4.85 2.87 2.73 5.07-4.04 4.18-5.8-1.05-6.26-2.39-.08-.25-.12-.36-.12-.26 0-.1-.04.01-.12.26-.45 1.34-2.22 6.57-6.25 2.39-2.13-2.2-1.14-4.4 2.72-5.07-2.2.38-4.7-.25-5.38-2.7C.33 6.91 0 2.55 0 1.96 0-.98 2.56-.05 4.15 1.14Z"></path></svg>
+								<span class="label">Bluesky</span>
+							</a>
+						</div>
+					
+
+					<div class="listitem -icononly">
+						<a class="trigger tooltip" href="https://www.facebook.com/letterboxd" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on Facebook">
+							<svg class="glyph" aria-hidden="true" role="presentation" width="19" height="19" xmlns="http://www.w3.org/2000/svg"><path d="M9.5 0a9.5 9.5 0 0 0-1.48 18.89V12H5.6V9.25h2.42V7.41c0-2.38 1.41-3.7 3.58-3.7 1.04 0 2.13.19 2.13.19v2.33h-1.2c-1.18 0-1.54.74-1.54 1.49v1.53h2.63L13.2 12h-2.21v6.89A9.5 9.5 0 0 0 9.5 0Z"></path></svg>
+							<span class="label">Facebook</span>
+						</a>
+					</div>
+
+					<div class="listitem -icononly">
+						<a class="trigger tooltip" href="https://www.tiktok.com/@letterboxd" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on TikTok">
+							<svg class="glyph" aria-hidden="true" role="presentation" width="17" height="18" xmlns="http://www.w3.org/2000/svg"><path d="M16.48 4.32a4.62 4.62 0 0 1-3.92-2.66A4.04 4.04 0 0 1 12.23 0H9.07v11.85c0 1.93-1.19 3.07-2.65 3.07a2.71 2.71 0 0 1-2.04-.9 2.57 2.57 0 0 1-.6-2.1 2.55 2.55 0 0 1 1.26-1.81 2.7 2.7 0 0 1 2.24-.21V6.77a5.92 5.92 0 0 0-4.08.86 5.7 5.7 0 0 0-2.15 2.55 5.53 5.53 0 0 0 1.26 6.16 5.86 5.86 0 0 0 6.33 1.23 5.78 5.78 0 0 0 2.6-2.08c.64-.94.98-2.03.98-3.15V5.96a7.74 7.74 0 0 0 4.25 1.25V4.32Z"></path></svg>
+							<span class="label">TikTok</span>
+						</a>
+					</div>
+
+					<div class="listitem -icononly">
+						<a class="trigger tooltip" href="https://www.youtube.com/letterboxdhq" target="_blank" rel="noopener noreferrer" data-original-title="Letterboxd on YouTube">
+							<svg class="glyph" aria-hidden="true" role="presentation" width="23" height="16" xmlns="http://www.w3.org/2000/svg"><path d="M11.74 0c.61 0 2.33.02 4.11.08l.54.02c1.7.06 3.35.18 4.1.38a2.87 2.87 0 0 1 2.03 2.02c.45 1.67.48 5.04.48 5.46v.08c0 .42-.03 3.8-.48 5.46a2.87 2.87 0 0 1-2.03 2.02c-.75.2-2.4.32-4.1.38l-.54.02c-1.78.07-3.5.08-4.11.08H11.26c-.62 0-2.33-.01-4.11-.08l-.54-.02c-1.7-.06-3.36-.18-4.1-.38A2.87 2.87 0 0 1 .48 13.5C.04 11.9 0 8.68 0 8.1v-.2c0-.58.04-3.79.48-5.4A2.87 2.87 0 0 1 2.5.48c.74-.2 2.4-.32 4.1-.38l.54-.02C8.93.02 10.65 0 11.26 0ZM9 4.57v6.86L15 8 9 4.57Z"></path></svg>
+							<span class="label">YouTube</span>
+						</a>
+					</div>
+				</nav>
+			</div>
+			
+			<p class="fineprint -legal">
+				© Letterboxd Limited. Made by <a href="https://letterboxd.com/crew/">fans</a> in Aotearoa New Zealand.
+				<span class="nobr"><a href="https://letterboxd.com/about/film-data/">Film data</a> from <a href="https://www.themoviedb.org/">TMDB</a>. 
+				
+						<a href="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/#" class="js-mobile-site-switch" data-use-mobile-site="yes">Mobile&nbsp;site</a>.
+					
+	</span>
+			</p>
+
+			<nav class="fineprint -regulatory">
+				<div class="regulatory-nav">
+					<div class="listitem">
+						
+
+						<a class="trigger privacy-choices" href="https://letterboxd.com/privacy-choices/">
+							
+<span class="label">Manage cookies</span>
+
+						</a>
+					</div>
+
+					<div class="listitem">
+						<span class="delimiter" role="presentation">•</span>
+						<a class="trigger" href="https://letterboxd.com/legal/privacy-notice/"><span class="label">Privacy notice</span></a>
+					</div>
+
+					<div class="listitem">
+						<span class="delimiter" role="presentation">•</span>
+						<a class="trigger" href="https://letterboxd.com/legal/terms-of-use/"><span class="label">Terms of use</span></a>
+					</div>
+				</div>
+			</nav>
+		</div>
+	</footer>
+
+	
+
+
+
+
+
+
+<div id="poster-picker-modal" class="modal fade content-media-picker-modal poster-picker-modal" tabindex="-1" role="dialog" aria-labelledby="poster-picker-modal-title" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" data-theme="dialog">
+            <div class="modal-header">
+                <h5 class="modal-title" id="poster-picker-modal-title">Select your preferred <span class="js-image-type">poster</span></h5>
+                
+                <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="poster-picker-38498173-3f43-475d-823c-fcf926088f1b" method="post" action="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/" novalidate="novalidate" data-poster-picker-options="{&quot;id&quot;: &quot;38498173-3f43-475d-823c-fcf926088f1b&quot;}" data-js-target="poster-picker" class="content-media-picker poster-picker" style="--scroll-container-height: 0px; --footer-height: 0px;"></form>
+            </div>
+            <div class="modal-footer">
+				<div class="content-media-picker-footer" data-poster-picker-footer-for="poster-picker-38498173-3f43-475d-823c-fcf926088f1b" hidden="">
+					<div class="content-media-picker-note js-content-media-picker-note"></div>
+					<div class="content-media-picker-controls poster-picker-controls" data-poster-picker-controls-for="poster-picker-38498173-3f43-475d-823c-fcf926088f1b"> <div class="objectonly js-objectonly" aria-hidden="true" hidden=""> <label for="poster-picker-frm-object-only" class="option-label -checkbox -medium -reversed"> <input type="checkbox" value="true" class="checkbox" id="poster-picker-frm-object-only" data-js-trigger="object-only" disabled=""><i class="substitute"></i>This <span class="js-object-name">item</span> only </label> </div> <div class="actions"> <button form="poster-picker-38498173-3f43-475d-823c-fcf926088f1b" class="button-neue -destructive -rounded" type="button" data-js-trigger="reset" disabled=""> <span class="label" data-js-label-for="film">Reset <span class="js-image-type">poster</span></span> <span class="label" data-js-label-for="object" hidden="">Reset for <span class="js-object-name">item</span></span> </button> <button form="poster-picker-38498173-3f43-475d-823c-fcf926088f1b" class="button-neue -primary -rounded" type="submit" data-js-trigger="submit" disabled=""> <span class="label" data-js-label-for="film">Save<span class="mob-hide"> changes</span></span> <span class="label" data-js-label-for="object" hidden="">Save<span class="mob-hide"> for <span class="js-object-name">item</span></span></span> </button> </div> </div>
+				</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+	
+
+
+
+
+
+
+<div id="backdrop-picker-modal" class="modal fade content-media-picker-modal backdrop-picker-modal" tabindex="-1" role="dialog" aria-labelledby="backdrop-picker-modal-title" aria-hidden="true" data-bs-backdrop="static">
+    <div class="modal-dialog modal-lg modal-fullscreen-sm-down modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content" data-theme="dialog">
+            <div class="modal-header">
+                <h5 class="modal-title" id="backdrop-picker-modal-title">Select your preferred backdrop</h5>
+                
+                <button type="button" class="modal-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="backdrop-picker-c06e38bf-8f42-4993-8e4a-4817e5e7a59c" method="post" action="https://letterboxd.com/example_user/list/my-physical-media-collection/edit/" novalidate="novalidate" data-backdrop-picker-options="{&quot;id&quot;: &quot;c06e38bf-8f42-4993-8e4a-4817e5e7a59c&quot;}" data-js-target="backdrop-picker" class="content-media-picker backdrop-picker" style="--scroll-container-height: 0px; --footer-height: 0px;"></form>
+            </div>
+            <div class="modal-footer">
+				<div class="content-media-picker-footer" data-backdrop-picker-footer-for="backdrop-picker-c06e38bf-8f42-4993-8e4a-4817e5e7a59c" hidden="">
+					<div class="content-media-picker-note js-content-media-picker-note"></div>
+					<div class="content-media-picker-controls backdrop-picker-controls" data-backdrop-picker-controls-for="backdrop-picker-c06e38bf-8f42-4993-8e4a-4817e5e7a59c"> <div class="objectonly js-objectonly" aria-hidden="true" hidden=""> <label for="backdrop-picker-frm-object-only" class="option-label -checkbox -medium -reversed"> <input type="checkbox" value="true" class="checkbox" id="backdrop-picker-frm-object-only" data-js-trigger="object-only" disabled=""><i class="substitute"></i>This <span class="js-object-name">item</span> only </label> </div> <div class="actions"> <button form="backdrop-picker-c06e38bf-8f42-4993-8e4a-4817e5e7a59c" class="button-neue -destructive -rounded" type="button" data-js-trigger="reset" disabled=""> <span class="label" data-js-label-for="film">Reset <span class="js-image-type">poster</span></span> <span class="label" data-js-label-for="object" hidden="">Reset for <span class="js-object-name">item</span></span> </button> <button form="backdrop-picker-c06e38bf-8f42-4993-8e4a-4817e5e7a59c" class="button-neue -primary -rounded" type="submit" data-js-trigger="submit" disabled=""> <span class="label" data-js-label-for="film">Save<span class="mob-hide"> changes</span></span> <span class="label" data-js-label-for="object" hidden="">Save<span class="mob-hide"> for <span class="js-object-name">item</span></span></span> </button> </div> </div>
+				</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+	
+	
+
+
+<div id="cboxOverlay" style="display: none;"></div><div id="colorbox" class="" style="display: none;"><div id="cboxWrapper"><div><div id="cboxTopLeft" style="float: left;"></div><div id="cboxTopCenter" style="float: left;"></div><div id="cboxTopRight" style="float: left;"></div></div><div style="clear: left;"><div id="cboxMiddleLeft" style="float: left;"></div><div id="cboxContent" style="float: left;"><div id="cboxTitle" style="float: left;"></div><div id="cboxCurrent" style="float: left;"></div><div id="cboxNext" style="float: left;"></div><div id="cboxPrevious" style="float: left;"></div><div id="cboxSlideshow" style="float: left;"></div><div id="cboxClose" style="float: left;"></div></div><div id="cboxMiddleRight" style="float: left;"></div></div><div style="clear: left;"><div id="cboxBottomLeft" style="float: left;"></div><div id="cboxBottomCenter" style="float: left;"></div><div id="cboxBottomRight" style="float: left;"></div></div></div><div style="position: absolute; width: 9999px; visibility: hidden; display: none;"></div></div><div style="display: none; transition-duration: calc(0.333333s);"></div></body></html>

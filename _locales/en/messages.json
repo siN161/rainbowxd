@@ -1,0 +1,416 @@
+{
+  "extName": {
+    "message": "Rainbowxd (unofficial colour sort for Letterboxd)"
+  },
+  "extDescription": {
+    "message": "Sort your Letterboxd lists by poster colour. Unofficial, not affiliated with Letterboxd. Nothing leaves your browser."
+  },
+  "buttonLabel": {
+    "message": "Sort by colour"
+  },
+  "buttonTitle": {
+    "message": "Preview this list sorted by poster colour (Rainbowxd)"
+  },
+  "overlayTitle": {
+    "message": "Sort by colour"
+  },
+  "close": {
+    "message": "Close"
+  },
+  "cancel": {
+    "message": "Cancel"
+  },
+  "retry": {
+    "message": "Try again"
+  },
+  "off": {
+    "message": "Off"
+  },
+  "reportIssue": {
+    "message": "Report this on GitHub"
+  },
+  "progressPages": {
+    "message": "Reading the list, page $1 …"
+  },
+  "progressPosters": {
+    "message": "$1 of $2 posters"
+  },
+  "summary": {
+    "message": "$1 films · $2 colourful · $3 neutral · $4 without poster"
+  },
+  "noPoster": {
+    "message": "No poster"
+  },
+  "sectionOrder": {
+    "message": "Colour order"
+  },
+  "startHue": {
+    "message": "Start colour"
+  },
+  "steps": {
+    "message": "Colour steps"
+  },
+  "stepsHelp": {
+    "message": "Groups similar colours, sorted by lightness."
+  },
+  "smoothing": {
+    "message": "Smoothing"
+  },
+  "smoothingHelp": {
+    "message": "Nudges posters next to similar ones."
+  },
+  "reverse": {
+    "message": "Reverse the colour order"
+  },
+  "sectionNeutral": {
+    "message": "Black, white and grey"
+  },
+  "minColor": {
+    "message": "Colourful from"
+  },
+  "minColorHelp": {
+    "message": "Coloured area a poster needs."
+  },
+  "whiteBackground": {
+    "message": "White background from"
+  },
+  "whiteBackgroundHelp": {
+    "message": "Lower: more posters count as white."
+  },
+  "darkMinColor": {
+    "message": "Dark posters: colourful from"
+  },
+  "darkMinColorHelp": {
+    "message": "Lower: more dark posters count as colourful."
+  },
+  "neutrals": {
+    "message": "Position"
+  },
+  "neutralsEnd": {
+    "message": "After the colours"
+  },
+  "neutralsStart": {
+    "message": "Before the colours"
+  },
+  "neutralsSplit": {
+    "message": "Split: one half before, one after"
+  },
+  "neutralOrder": {
+    "message": "Order"
+  },
+  "neutralOrderLight": {
+    "message": "White first"
+  },
+  "neutralOrderDark": {
+    "message": "Black first"
+  },
+  "columns": {
+    "message": "Posters per row"
+  },
+  "columnsHelp": {
+    "message": "Varies between display sizes."
+  },
+  "gridAware": {
+    "message": "Match posters above and below, depends on Posters per row setting"
+  },
+  "listLayout": {
+    "message": "Preview with this number of columns"
+  },
+  "dragHint": {
+    "message": "Drag a poster to move it. Click to select, Ctrl or Shift for several, then drag them together or pin them to a block. Ctrl+Z takes a move back."
+  },
+  "reset": {
+    "message": "Reset settings"
+  },
+  "sectionApply": {
+    "message": "Apply to your list"
+  },
+  "applyDownload": {
+    "message": "Download the new order, as shown in the preview."
+  },
+  "downloadSorted": {
+    "message": "Download sorted list (CSV)"
+  },
+  "applySave": {
+    "message": "Check the result and save yourself."
+  },
+  "applyForeign": {
+    "message": "This is not your list, so it cannot be changed. You can import the file into a list of your own."
+  },
+  "splitNote": {
+    "message": "The list is large and was split into $1 files. Import them one after the other, in order."
+  },
+  "legal": {
+    "message": "Unofficial. Not affiliated with Letterboxd. Nothing leaves your browser."
+  },
+  "errorChangedTitle": {
+    "message": "Letterboxd has changed its page"
+  },
+  "errorChangedText": {
+    "message": "Rainbowxd could not read this page and needs an update. Nothing was changed."
+  },
+  "errorBlockedTitle": {
+    "message": "Letterboxd is limiting requests"
+  },
+  "errorBlockedText": {
+    "message": "Loading was stopped. Wait a few minutes and try again; posters analysed so far are remembered."
+  },
+  "errorEmptyTitle": {
+    "message": "No films found"
+  },
+  "errorEmptyText": {
+    "message": "This list seems to be empty. If it is not, Letterboxd may have changed its page."
+  },
+  "errorFailedTitle": {
+    "message": "Loading failed"
+  },
+  "errorFailedText": {
+    "message": "Check your connection and try again. Posters analysed so far are remembered."
+  },
+  "errorStatus": {
+    "message": "The list page answered with status $1."
+  },
+  "minValue": {
+    "message": "Dark colours count from"
+  },
+  "minValueHelp": {
+    "message": "Lower: very dark colours count as colour, not black."
+  },
+  "minSaturation": {
+    "message": "Pale colours count from"
+  },
+  "minSaturationHelp": {
+    "message": "Lower: pastels count as colour, not white or grey."
+  },
+  "resetOne": {
+    "message": "Back to the default value"
+  },
+  "manualKept": {
+    "message": "$1 placed by hand. They stay with their neighbours when you change settings, and are remembered for this list."
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "redo": {
+    "message": "Redo"
+  },
+  "discardMoves": {
+    "message": "Discard all"
+  },
+  "selectedCount": {
+    "message": "$1 selected"
+  },
+  "pinLabel": {
+    "message": "Always sort as:"
+  },
+  "pinAuto": {
+    "message": "Automatic"
+  },
+  "pinLight": {
+    "message": "White"
+  },
+  "pinColour": {
+    "message": "Colour (automatic)"
+  },
+  "pinDark": {
+    "message": "Black"
+  },
+  "clearSelection": {
+    "message": "Clear selection"
+  },
+  "pin_yellow": {
+    "message": "Yellow"
+  },
+  "pin_orange": {
+    "message": "Orange"
+  },
+  "pin_red": {
+    "message": "Red"
+  },
+  "pin_pink": {
+    "message": "Pink"
+  },
+  "pin_purple": {
+    "message": "Purple"
+  },
+  "pin_blue": {
+    "message": "Blue"
+  },
+  "pin_green": {
+    "message": "Green"
+  },
+  "unloadOrder": {
+    "message": "Back to colour sorting"
+  },
+  "loadedFound": {
+    "message": "Order loaded from file: $1 of $2 films found."
+  },
+  "loadedNotInFile": {
+    "message": "$1 not in the file are at the end."
+  },
+  "loadedNotInList": {
+    "message": "$1 rows that are not in this list were skipped."
+  },
+  "loadedSliders": {
+    "message": "The sliders do not change the order while it is loaded. Dragging works, and pinning a poster moves it to where the colour sorting would put it."
+  },
+  "pinsKept": {
+    "message": "$1 pinned."
+  },
+  "pinsDropped": {
+    "message": "$1 pins were removed because the film shows a different poster now."
+  },
+  "clearPins": {
+    "message": "Remove all pins"
+  },
+  "reloadPosters": {
+    "message": "Read all posters again"
+  },
+  "reloadPostersHelp": {
+    "message": "Use this if a poster here does not match the one on Letterboxd."
+  },
+  "movesDropped": {
+    "message": "$1 posters placed by hand were sorted anew because the film shows a different poster now."
+  },
+  "accents": {
+    "message": "Group by accent colour (a pink title)"
+  },
+  "showGuide": {
+    "message": "Show the colour guide beside the grid"
+  },
+  "guideHelp": {
+    "message": "The gradient the colour sorting aims for, row by row. A poster that does not match the strip next to its row stands out of line."
+  },
+  "applyEditor": {
+    "message": "Reorder in Letterboxd"
+  },
+  "applyNothing": {
+    "message": "The list is already in this order."
+  },
+  "applyFailed": {
+    "message": "The order could not be handed over. Reload the list page and try again."
+  },
+  "applyNotOwner": {
+    "message": "This only works on your own list, while you are logged in."
+  },
+  "editorDoneTitle": {
+    "message": "Rainbowxd: new order is in place, nothing saved yet"
+  },
+  "editorDoneText": {
+    "message": "$1 entries were moved. Check the list, then click Save yourself. Notes and chosen posters stay with their entries."
+  },
+  "editorHide": {
+    "message": "OK"
+  },
+  "editorDiscard": {
+    "message": "Discard (reload page)"
+  },
+  "editorRetryTitle": {
+    "message": "Rainbowxd: the editor was faster"
+  },
+  "editorRetryText": {
+    "message": "Letterboxd’s editor started before the new order was in place. Nothing was changed."
+  },
+  "editorTryAgain": {
+    "message": "Try again"
+  },
+  "editorFailedTitle": {
+    "message": "Rainbowxd: the order was not applied"
+  },
+  "editorFailedText": {
+    "message": "Letterboxd’s editor did not take the new order. Nothing was changed or saved. Reload the page to get the normal editor."
+  },
+  "editorBusyText": {
+    "message": "The editor already has unsaved changes of its own, so the new order was not added. Nothing was changed or saved."
+  },
+  "foldChanged": {
+    "message": "changed"
+  },
+  "introTitle": {
+    "message": "How it works"
+  },
+  "introPrivacy": {
+    "message": "Nothing leaves your browser."
+  },
+  "introOk": {
+    "message": "Got it"
+  },
+  "pinHint": {
+    "message": "Tip: pick a colour below and the poster moves there."
+  },
+  "applyArrange": {
+    "message": "Arrange: drag and drop, pin posters to a colour, or use the advanced settings."
+  },
+  "sectionAdvanced": {
+    "message": "Advanced"
+  },
+  "sectionAdvancedNote": {
+    "message": "(auto sorting parameters)"
+  },
+  "sectionPreview": {
+    "message": "Preview"
+  },
+  "tip": {
+    "message": "Tip:"
+  },
+  "reloadPostersAsk": {
+    "message": "Changed poster art on Letterboxd while here?"
+  },
+  "resetConfirm": {
+    "message": "Are you sure?"
+  },
+  "introReorder": {
+    "message": "Click “Reorder in Letterboxd”."
+  },
+  "introNever": {
+    "message": "Don't show again"
+  },
+  "showTips": {
+    "message": "Show tips"
+  },
+  "tipMany": {
+    "message": "Tip: drag one of them to move all, or pick a colour below."
+  },
+  "tipDrop": {
+    "message": "Tip: drop anywhere. The yellow line shows where it lands."
+  },
+  "tipUndo": {
+    "message": "Tip: Ctrl+Z takes the move back."
+  },
+  "tipReady": {
+    "message": "Ready? Click the button in step 2."
+  },
+  "sectionPage": {
+    "message": "On the list page"
+  },
+  "showSearch": {
+    "message": "Search field below the tags"
+  },
+  "searchTitle": {
+    "message": "Search this list"
+  },
+  "searchPlaceholder": {
+    "message": "Title or year"
+  },
+  "searchLoading": {
+    "message": "Reading the list… page $1"
+  },
+  "searchNone": {
+    "message": "Nothing found."
+  },
+  "searchMore": {
+    "message": "$1 more. Type more to narrow it down."
+  },
+  "searchPosition": {
+    "message": "No. $1 · page $2"
+  },
+  "searchHere": {
+    "message": "No. $1 · on this page"
+  },
+  "searchBlocked": {
+    "message": "Letterboxd is limiting requests. Try again in a few minutes."
+  },
+  "searchFailed": {
+    "message": "The list could not be read. Try again."
+  }
+}

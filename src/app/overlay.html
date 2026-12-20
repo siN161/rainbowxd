@@ -1,0 +1,181 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Rainbowxd</title>
+  <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+  <header class="top">
+    <span class="mark" aria-hidden="true"></span>
+    <h1 data-i18n="overlayTitle"></h1>
+    <span id="list-name" class="list-name"></span>
+    <img class="logo" src="../../icons/logo.png" width="959" height="154" alt="Rainbowxd">
+    <span id="summary" class="summary"></span>
+    <button id="help" type="button" class="ghost round" data-i18n-title="introTitle">?</button>
+    <button id="close" type="button" class="ghost" data-i18n="close"></button>
+  </header>
+
+  <dialog id="intro" aria-labelledby="intro-title">
+    <img src="../../icons/wordmark.png" width="1200" height="360" alt="Rainbowxd">
+    <h2 id="intro-title" data-i18n="introTitle"></h2>
+    <ol>
+      <li data-i18n="applyArrange"></li>
+      <li data-i18n="introReorder"></li>
+      <li data-i18n="applySave"></li>
+    </ol>
+    <p class="hint" data-i18n="introPrivacy"></p>
+    <form method="dialog">
+      <button value="ok" data-i18n="introOk"></button>
+      <button value="never" class="ghost" data-i18n="introNever"></button>
+    </form>
+  </dialog>
+
+  <section id="progress" class="stage" aria-live="polite">
+    <p id="progress-text" class="stage-text"></p>
+    <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><div id="progress-fill"></div></div>
+    <button id="cancel" type="button" class="ghost" data-i18n="cancel"></button>
+  </section>
+
+  <section id="error" class="stage" hidden role="alert">
+    <h2 id="error-title"></h2>
+    <p id="error-text" class="stage-text"></p>
+    <p><a id="error-link" target="_blank" rel="noopener noreferrer" hidden data-i18n="reportIssue"></a></p>
+    <p id="error-detail" class="detail"></p>
+    <div class="row">
+      <button id="retry" type="button" data-i18n="retry"></button>
+      <button id="error-close" type="button" class="ghost" data-i18n="close"></button>
+    </div>
+  </section>
+
+  <main id="workspace" hidden>
+    <div id="grid-wrap">
+      <div id="grid" role="list"></div>
+      <div id="drop-line" hidden></div>
+      <div id="guide" hidden data-i18n-title="guideHelp"></div>
+      <div id="dock">
+      <p id="tip" hidden role="status"></p>
+      <div id="selection-bar" hidden>
+        <span id="selection-text"></span>
+        <span class="pin-group"><span data-i18n="pinLabel"></span>
+          <button type="button" class="ghost" data-pin="auto" data-i18n="pinAuto"></button>
+          <button type="button" class="ghost" data-pin="light" data-i18n="pinLight"></button>
+          <button type="button" class="ghost" data-pin="colour" data-i18n="pinColour"></button>
+          <span id="pin-hues" class="pin-group"></span>
+          <button type="button" class="ghost" data-pin="dark" data-i18n="pinDark"></button>
+        </span>
+        <button id="clear-selection" type="button" class="ghost" data-i18n="clearSelection"></button>
+      </div>
+      </div>
+    </div>
+
+    <aside id="panel">
+      <section class="apply">
+        <h2 data-i18n="sectionApply"></h2>
+        <ol>
+          <li data-i18n="applyArrange"></li>
+          <li id="apply-owner">
+            <button id="apply-editor" type="button" data-i18n="applyEditor"></button>
+            <p id="apply-note" class="hint error" hidden role="alert"></p></li>
+          <li id="apply-save" data-i18n="applySave"></li>
+          <li id="apply-download"><span data-i18n="applyDownload"></span>
+            <button id="download-sorted" type="button" data-i18n="downloadSorted"></button></li>
+        </ol>
+        <p id="apply-foreign" class="hint" hidden data-i18n="applyForeign"></p>
+        <p id="split-note" class="hint" hidden></p>
+      </section>
+
+      <section class="advanced">
+        <h2><span data-i18n="sectionAdvanced"></span> <small data-i18n="sectionAdvancedNote"></small></h2>
+      <details class="fold" id="fold-order">
+        <summary><h3 data-i18n="sectionOrder"></h3><span class="changed" data-i18n="foldChanged" hidden></span></summary>
+        <label class="control"><span class="label"><span data-i18n="startHue"></span></span>
+          <input id="startHue" type="range" min="0" max="359" step="1" class="hue"></label>
+        <label class="control"><span class="label"><span data-i18n="steps"></span><output for="steps"></output></span>
+          <input id="steps" type="range" min="0" max="24" step="1">
+          <small data-i18n="stepsHelp"></small></label>
+        <label class="control"><span class="label"><span data-i18n="smoothing"></span><output for="smoothing"></output></span>
+          <input id="smoothing" type="range" min="0" max="16" step="1">
+          <small data-i18n="smoothingHelp"></small></label>
+        <label class="check"><input id="reverse" type="checkbox"><span data-i18n="reverse"></span></label>
+        <label class="check"><input id="gridAware" type="checkbox"><span data-i18n="gridAware"></span></label>
+      </details>
+
+      <details class="fold" id="fold-neutral">
+        <summary><h3 data-i18n="sectionNeutral"></h3><span class="changed" data-i18n="foldChanged" hidden></span></summary>
+        <label class="control"><span class="label"><span data-i18n="minColor"></span><output for="minColor"></output></span>
+          <input id="minColor" type="range" min="5" max="90" step="1" data-percent>
+          <small data-i18n="minColorHelp"></small></label>
+        <label class="control"><span class="label"><span data-i18n="whiteBackground"></span><output for="whiteBackground"></output></span>
+          <input id="whiteBackground" type="range" min="10" max="100" step="1" data-percent>
+          <small data-i18n="whiteBackgroundHelp"></small></label>
+        <label class="control"><span class="label"><span data-i18n="darkMinColor"></span><output for="darkMinColor"></output></span>
+          <input id="darkMinColor" type="range" min="5" max="90" step="1" data-percent>
+          <small data-i18n="darkMinColorHelp"></small></label>
+        <label class="control"><span class="label"><span data-i18n="minValue"></span><output for="minValue"></output></span>
+          <input id="minValue" type="range" min="3" max="30" step="1" data-percent>
+          <small data-i18n="minValueHelp"></small></label>
+        <label class="control"><span class="label"><span data-i18n="minSaturation"></span><output for="minSaturation"></output></span>
+          <input id="minSaturation" type="range" min="3" max="40" step="1" data-percent>
+          <small data-i18n="minSaturationHelp"></small></label>
+        <label class="check"><input id="accents" type="checkbox"><span data-i18n="accents"></span></label>
+        <label class="control"><span class="label"><span data-i18n="neutrals"></span></span>
+          <select id="neutrals">
+            <option value="end" data-i18n="neutralsEnd"></option>
+            <option value="start" data-i18n="neutralsStart"></option>
+            <option value="split" data-i18n="neutralsSplit"></option>
+          </select></label>
+        <label class="control"><span class="label"><span data-i18n="neutralOrder"></span></span>
+          <select id="neutralOrder">
+            <option value="light" data-i18n="neutralOrderLight"></option>
+            <option value="dark" data-i18n="neutralOrderDark"></option>
+          </select></label>
+      </details>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionPreview"></h2>
+        <label class="control inline"><span class="label"><span data-i18n="columns"></span></span>
+          <input id="columns" type="number" min="0" max="60" step="1" inputmode="numeric"></label>
+        <small data-i18n="columnsHelp"></small>
+        <label class="check"><input id="listLayout" type="checkbox"><span data-i18n="listLayout"></span></label>
+        <label class="check"><input id="showGuide" type="checkbox"><span data-i18n="showGuide"></span></label>
+        <label class="check"><input id="showTips" type="checkbox"><span data-i18n="showTips"></span></label>
+      </section>
+
+      <section>
+        <h2 data-i18n="sectionPage"></h2>
+        <label class="check"><input id="showSearch" type="checkbox"><span data-i18n="showSearch"></span></label>
+      </section>
+
+      <div id="manual-box" class="note" hidden>
+        <p id="manual-text"></p>
+        <div class="row">
+          <button id="undo" type="button" class="ghost" data-i18n="undo"></button>
+          <button id="redo" type="button" class="ghost" data-i18n="redo"></button>
+          <button id="discard-moves" type="button" class="ghost" data-i18n="discardMoves"></button>
+        </div>
+      </div>
+      <div id="pins-box" class="note" hidden>
+        <p id="pins-text"></p>
+        <div class="row"><button id="clear-pins" type="button" class="ghost" data-i18n="clearPins"></button></div>
+      </div>
+      <div id="loaded-box" class="note" hidden>
+        <p id="loaded-text"></p>
+        <div class="row"><button id="unload-order" type="button" class="ghost" data-i18n="unloadOrder"></button></div>
+      </div>
+      <p id="drag-tip" class="hint"><b data-i18n="tip"></b> <span data-i18n="dragHint"></span></p>
+      <p class="ask" data-i18n="reloadPostersAsk"></p>
+      <button id="reload-posters" type="button" class="ghost" data-i18n="reloadPosters"></button>
+      <p class="hint" data-i18n="reloadPostersHelp"></p>
+      <button id="reset" type="button" class="ghost" data-i18n="reset"></button>
+
+      <p class="legal" data-i18n="legal"></p>
+    </aside>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

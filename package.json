@@ -1,0 +1,11 @@
+{
+  "name": "rainbowxd",
+  "private": true,
+  "type": "module",
+  "description": "Browser extension: sort a Letterboxd list by poster colour. Unofficial, not affiliated with Letterboxd.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test",
+    "package": "node tools/package.mjs"
+  }
+}
