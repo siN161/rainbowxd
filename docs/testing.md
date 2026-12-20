@@ -96,3 +96,7 @@ Edge cases:
 collection with given settings and draw a contact sheet, to compare changes to the
 sorting on the same list. Their output goes to `tmp/`, which is not committed: real film
 posters must not end up in the repository.
+
+
+`tools/make-preview.py` draws the README illustration (`docs/img/preview.png`) again: made-up
+placeholder cards, sorted by the real sorting code with the default settings.
