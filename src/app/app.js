@@ -1,7 +1,8 @@
-// The overlay: collects the list, analyses the posters, shows the sorted preview
-// and offers the import file. Runs as an extension page inside an iframe on the list page.
+// The overlay: collects the list, analyses the posters, shows the sorted preview and
+// hands the new order to Letterboxd's list editor (or, for someone else's list, offers it
+// as a file). Runs as an extension page inside an iframe on the list page.
 import { parseListPage, parsePosterInfo, isPosterUrl, PageChangedError } from '../shared/parse.js';
-import { ISSUES_URL, SITE_ORIGIN, LIST_PAGE_PATH, posterInfoPath } from '../shared/selectors.js';
+import { ISSUES_URL, AUTHOR_URL, SITE_ORIGIN, LIST_PAGE_PATH, posterInfoPath } from '../shared/selectors.js';
 import { FEATURE_VERSION, THUMB_WIDTH, THUMB_HEIGHT, EDGE_CROP } from '../shared/features.js';
 import { DEFAULT_SETTINGS, PINS, HUE_PINS, normaliseSettings } from '../shared/sort.js';
 import { buildImportCsv, csvFileNames } from '../shared/csv.js';
@@ -36,7 +37,8 @@ const posterUrls = new Map(); // id -> image URL
 const cells = new Map(); // id -> element
 let order = [], info = {}, counts = { colour: 0, neutral: 0, missing: 0 };
 let settings = { ...DEFAULT_SETTINGS }, listLayout = false, showGuide = true, showTips = true, showSearch = true;
-let tipState = '', tipTimer = null, justMoved = false, changes = 0, settingsTimer = null;
+let gridTip = true; // the hint about the Letterboxd grid, until it is dismissed
+let justMoved = false, changes = 0, settingsTimer = null;
 const READY_AFTER = 3;
 let sortedOrder = []; // what the sorting produced, before posters were placed by hand
 let colourOrder = []; // the colour sorting itself, also while an order from a file is shown
@@ -49,9 +51,9 @@ let droppedPins = 0; // pins removed in this run because the poster is a differe
 let droppedMoves = 0; // the same for posters placed by hand
 const selected = new Set();
 let anchor = null; // where a shift-click range starts
-// An order loaded from a file. While it is set it takes the place of the colour sorting.
+// An order loaded from a file by an earlier version, kept so that such a list still opens as
+// it was left. While it is set it takes the place of the colour sorting.
 let loaded = null; // {order: string[], found, notInFile, notInList}
-const MAX_FILE_BYTES = 5_000_000;
 const placed = () => applyMoves(sortedOrder, moves.flat());
 
 // ---------------------------------------------------------------- start-up
@@ -59,6 +61,7 @@ const placed = () => applyMoves(sortedOrder, moves.flat());
 for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
 for (const el of document.querySelectorAll('[data-i18n-title]')) el.title = t(el.dataset.i18nTitle);
 document.documentElement.lang = chrome.i18n.getUILanguage();
+for (const el of document.querySelectorAll('[data-author-link]')) el.href = AUTHOR_URL;
 document.title = t('overlayTitle');
 
 window.addEventListener('message', (event) => {
@@ -88,6 +91,7 @@ async function start() {
   showGuide = stored.showGuide !== false;
   showTips = stored.showTips !== false;
   showSearch = stored.showSearch !== false;
+  gridTip = stored.gridTip !== false;
   // The slider groups start folded; one that was opened stays open the next time.
   const open = Array.isArray(stored.open) ? stored.open : [];
   for (const fold of FOLDS) fold.open = open.includes(fold.id);
@@ -127,13 +131,14 @@ async function loadListState() {
 }
 
 function writeListState() {
+  clearTimeout(listTimer);
   const done = moves.length || pins.size || loaded
     ? chrome.storage.local.set({ [listKey()]: {
       moves, pins: Object.fromEntries(pins), pinPosters: Object.fromEntries(pinPosters),
       movePosters: Object.fromEntries(movePosters), loaded,
     } })
     : chrome.storage.local.remove(listKey());
-  done.catch(() => {});
+  return done.catch(() => {});
 }
 
 function saveListState() {
@@ -553,19 +558,71 @@ function renderGuide() {
   strip.style.background = stops.length > 1 ? `linear-gradient(to bottom, ${stops.join(', ')})` : stops[0].split(' ')[0];
 }
 
-/** The one tip that fits what the user is doing right now; all tips show in the same place. */
-function renderTip() {
-  const key = !showTips ? '' : tipState === 'drag' ? 'tipDrop' : selected.size > 1 ? 'tipMany'
-    : selected.size === 1 ? 'pinHint' : tipState === 'moved' ? 'tipUndo' : tipState === 'ready' ? 'tipReady' : '';
-  $('tip').hidden = !key;
-  if (key) $('tip').textContent = t(key);
+// Tips: small notes above the selection bar. Several can show at once; they stack in the
+// order they came up, so a new one is noticed. Some stay a few seconds, others as long as
+// what they are about lasts (a selection, a drag).
+const timedTips = new Map(); // key -> timer that takes the tip away again
+let dragging = false;
+
+function showTip(key, forMs) {
+  clearTimeout(timedTips.get(key));
+  timedTips.set(key, setTimeout(() => { timedTips.delete(key); renderTips(); }, forMs));
+  renderTips();
 }
 
-function setTipState(state, forMs = 0, then = '') {
-  clearTimeout(tipTimer);
-  tipState = state;
-  if (forMs) tipTimer = setTimeout(() => (then ? setTipState(then, 8000) : setTipState('')), forMs);
-  renderTip();
+function renderTips() {
+  const want = [];
+  if (showTips && !$('workspace').hidden) {
+    // Until dismissed: the preview can show the grid of the Letterboxd page.
+    if (gridTip && !listLayout) want.push('tipGrid');
+    want.push(...timedTips.keys());
+    if (selected.size) want.push(selected.size > 1 ? 'tipMany' : 'pinHint');
+    if (dragging) want.push('tipDrop');
+  }
+  const box = $('tips');
+  for (const el of [...box.children]) if (!want.includes(el.dataset.key)) el.remove();
+  for (const key of want) {
+    if ([...box.children].some((el) => el.dataset.key === key)) continue;
+    const tip = document.createElement('p');
+    tip.className = 'tip';
+    tip.dataset.key = key;
+    tip.append(tipText(key));
+    if (key === 'tipGrid') tip.append(tipButton('tipGridAction', setUpGrid), tipButton('tipDismiss', dismissGridTip, 'quiet'));
+    box.append(tip);
+  }
+  // The grid tip names the number of posters per row, which may have changed meanwhile.
+  const grid = [...box.children].find((el) => el.dataset.key === 'tipGrid');
+  if (grid) grid.firstChild.textContent = tipText('tipGrid');
+}
+
+const tipText = (key) => (key === 'tipGrid' ? t(key, settings.columns || init.columns || DEFAULT_SETTINGS.columns) : t(key));
+
+function tipButton(label, action, className = '') {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = className;
+  button.textContent = t(label);
+  button.addEventListener('click', action);
+  return button;
+}
+
+/** "Set it up": switches the preview to the grid of the list page and shows where its width is set. */
+function setUpGrid() {
+  listLayout = true;
+  if (!settings.columns) settings.columns = init.columns || DEFAULT_SETTINGS.columns;
+  settingsChanged({ sort: false });
+  render();
+  const row = $('columns-row');
+  row.scrollIntoView({ block: 'center' });
+  row.classList.remove('pointed');
+  void row.offsetWidth;
+  row.classList.add('pointed');
+}
+
+function dismissGridTip() {
+  gridTip = false;
+  saveSettings();
+  renderTips();
 }
 
 /**
@@ -574,15 +631,14 @@ function setTipState(state, forMs = 0, then = '') {
  */
 function didChange(kind) {
   changes++;
-  const ready = changes >= READY_AFTER ? 'ready' : '';
-  if (kind === 'move') setTipState('moved', 6000, ready);
-  else if (ready) setTipState('ready', 8000);
+  if (kind === 'move') showTip('tipUndo', 6000);
+  if (changes >= READY_AFTER) showTip('tipReady', 8000);
 }
 
 function renderSelection() {
   for (const [id, cell] of cells) cell.classList.toggle('selected', selected.has(id));
   $('selection-bar').hidden = !selected.size;
-  renderTip();
+  renderTips();
   $('selection-text').textContent = t('selectedCount', selected.size);
   const chosen = new Set([...selected].map((id) => pins.get(id) ?? 'auto'));
   for (const button of document.querySelectorAll('[data-pin]')) {
@@ -713,7 +769,8 @@ function bindDragAndDrop() {
     dragIds = selected.has(dragId) ? order.filter((id) => selected.has(id)) : [dragId];
     for (const id of dragIds) cells.get(id)?.classList.add('dragging');
     wrap.classList.add('dragging-active');
-    setTipState('drag');
+    dragging = true;
+    renderTips();
     event.dataTransfer.effectAllowed = 'move';
     event.dataTransfer.setData('text/plain', dragIds.map((id) => entries.get(id).title).join('\n'));
   });
@@ -755,7 +812,8 @@ function bindDragAndDrop() {
     clearMarker();
     for (const id of dragIds) cells.get(id)?.classList.remove('dragging');
     wrap.classList.remove('dragging-active');
-    if (justMoved) didChange('move'); else setTipState('');
+    dragging = false;
+    if (justMoved) didChange('move'); else renderTips();
     justMoved = false;
     dragId = null;
     dragIds = [];
@@ -783,6 +841,8 @@ function syncControls() {
   for (const id of CHECKS) $(id).checked = settings[id];
   $('columns').value = settings.columns || '';
   $('listLayout').checked = listLayout;
+  // The label names the number that is set, so it is clear what the preview will use.
+  $('listLayout-text').textContent = settings.columns ? t('listLayoutN', settings.columns) : t('listLayout');
   $('showGuide').checked = showGuide;
   $('showTips').checked = showTips;
   $('showSearch').checked = showSearch;
@@ -847,10 +907,22 @@ function settingsChanged({ sort = true } = {}) {
 
 function saveSettings() {
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    const open = FOLDS.filter((fold) => fold.open).map((fold) => fold.id);
-    chrome.storage.local.set({ [SETTINGS_KEY]: { ...settings, listLayout, showGuide, showTips, showSearch, open } }).catch(() => {});
-  }, 400);
+  saveTimer = setTimeout(writeSettings, 400);
+}
+
+function writeSettings() {
+  clearTimeout(saveTimer);
+  const open = FOLDS.filter((fold) => fold.open).map((fold) => fold.id);
+  return chrome.storage.local.set({ [SETTINGS_KEY]: { ...settings, listLayout, showGuide, showTips, showSearch, gridTip, open } })
+    .catch(() => {});
+}
+
+/**
+ * Writes what is still waiting to be saved. Saving is delayed a little while sliders move;
+ * without this, a change made right before the overlay goes away would be lost.
+ */
+function flushSaves() {
+  return Promise.race([Promise.all([writeSettings(), writeListState()]), sleep(1500)]);
 }
 
 function bindControls() {
@@ -866,6 +938,8 @@ function bindControls() {
       const value = Number(event.target.value);
       settings[id] = 'percent' in event.target.dataset ? value / 100 : value;
       settingsChanged();
+      // The start colour only opens the list when black, white and grey come after the colours.
+      if (id === 'startHue' && settings.neutrals !== 'end') showTip('tipStart', 9000);
     });
   }
   for (const id of SELECTS) {
@@ -947,6 +1021,7 @@ function bindControls() {
     if ($('intro').open) return; // the dialog handles its own keys
     if (event.key === 'Escape' && selected.size) return clearSelection();
     if (!(event.ctrlKey || event.metaKey) || event.altKey || $('workspace').hidden) return;
+    if (event.target.matches?.('input[type=number]')) return; // there Ctrl+Z belongs to the typed number
     const key = event.key.toLowerCase();
     if (key === 'z' && !event.shiftKey) undoMove();
     else if (key === 'y' || (key === 'z' && event.shiftKey)) redoMove();
@@ -982,8 +1057,9 @@ function bindControls() {
   syncControls();
 }
 
-function closeOverlay() {
+async function closeOverlay() {
   runToken++; // stops a run in progress; finished posters stay cached
+  await flushSaves();
   port?.postMessage({ type: 'close' });
 }
 
@@ -994,17 +1070,16 @@ function closeOverlay() {
  * entries stay the same ones, so notes and posters chosen for them are kept. The editor
  * shows the result as unsaved; the owner checks it and clicks Save there.
  */
-function applyInEditor() {
+async function applyInEditor() {
   const note = $('apply-note');
   const say = (key) => { note.textContent = t(key); note.hidden = false; };
   const present = order.filter((id) => entries.has(id));
   if (present.length !== originalOrder.length) return say('applyFailed');
   const steps = movesBetween(originalOrder, present);
   if (!steps.length) return say('applyNothing');
-  clearTimeout(listTimer);
-  // What was arranged by hand is written down right away: the page is about to change.
-  writeListState();
   $('apply-editor').disabled = true;
+  // What was arranged by hand is written down first: the page is about to change.
+  await flushSaves();
   port.postMessage({ type: 'apply', moves: steps, count: originalOrder.length });
 }
 

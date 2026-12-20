@@ -3,6 +3,8 @@
 // If Letterboxd changes its pages, this is the only file that should need an update.
 
 export const ISSUES_URL = 'https://github.com/siN161/rainbowxd/issues';
+/** Letterboxd profile of the person who makes Rainbowxd; the "Follow" links go there. */
+export const AUTHOR_URL = 'https://letterboxd.com/lost_in_a_wave/';
 
 export const SITE_ORIGIN = 'https://letterboxd.com';
 export const SHORT_LINK_PREFIX = 'https://boxd.it/';

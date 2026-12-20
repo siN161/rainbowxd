@@ -110,9 +110,16 @@ input[type=range].hue::-moz-range-track { background: transparent; }
 #dock { position: sticky; bottom: 0; margin-top: 14px; display: flex; flex-direction: column; align-items: center;
   gap: 8px; z-index: 3; pointer-events: none; }
 #dock > * { pointer-events: auto; }
-#tip { margin: 0; padding: 8px 18px; border-radius: 6px; background: rgba(244, 211, 94, .88); color: var(--on-accent);
+/* Tips stack up, the newest at the bottom; a new one slides in and lights up briefly. */
+#tips { display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+#tips:empty { display: none; }
+.tip { margin: 0; padding: 8px 18px; border-radius: 6px; background: rgba(244, 211, 94, .88); color: var(--on-accent);
   font-size: 14px; font-weight: 600; text-align: center; box-shadow: 0 6px 22px #000a; backdrop-filter: blur(3px);
-  pointer-events: none; }
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px;
+  animation: tip-in .45s ease-out; }
+@keyframes tip-in { 0% { opacity: 0; transform: translateY(10px) scale(.96); background: #fff; }
+  60% { opacity: 1; transform: none; background: #fff3bf; } 100% { background: rgba(244, 211, 94, .88); } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }
 #selection-bar { align-self: stretch; display: flex; flex-wrap: wrap; align-items: center;
   gap: 8px 14px; padding: 10px 14px; background: #222a33; border: 1px solid #445566; border-radius: 6px;
   box-shadow: 0 8px 28px #000b; font-size: 13px; }
@@ -206,3 +213,16 @@ input[type=range].hue::-moz-range-track { background: transparent; }
 #intro form { display: flex; gap: 8px; }
 #intro form button { flex: 1; padding: 11px 14px; font-size: 13px; }
 #intro li { align-items: center; }
+
+/* "Follow": a quiet link to the maker's Letterboxd profile. */
+.top .follow { padding: 7px 12px; }
+.top .follow::before { content: "+ "; color: var(--accent); }
+.legal a, #intro .hint a { color: #c8d4e0; white-space: nowrap; }
+.legal a:hover, #intro .hint a:hover { color: #fff; }
+@media (max-width: 760px) { .top .follow { margin-left: auto; } }
+
+/* A tip may carry its own buttons (the hint about the Letterboxd grid). */
+.tip button { pointer-events: auto; padding: 4px 10px; font-size: 11px; background: var(--on-accent); color: var(--accent); }
+.tip button.quiet { background: transparent; color: var(--on-accent); text-decoration: underline; padding: 4px 4px; }
+@keyframes pointed { 0%, 60% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 2px transparent; } }
+.pointed { border-radius: 4px; animation: pointed 2.4s ease-out; }

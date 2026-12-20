@@ -14,6 +14,7 @@
     <span id="list-name" class="list-name"></span>
     <img class="logo" src="../../icons/logo.png" width="959" height="154" alt="Rainbowxd">
     <span id="summary" class="summary"></span>
+    <a class="button ghost follow" data-author-link target="_blank" rel="noopener noreferrer" data-i18n="follow" data-i18n-title="followTitle"></a>
     <button id="help" type="button" class="ghost round" data-i18n-title="introTitle">?</button>
     <button id="close" type="button" class="ghost" data-i18n="close"></button>
   </header>
@@ -26,7 +27,8 @@
       <li data-i18n="introReorder"></li>
       <li data-i18n="applySave"></li>
     </ol>
-    <p class="hint" data-i18n="introPrivacy"></p>
+    <p class="hint"><span data-i18n="introPrivacy"></span> <span data-i18n="followAsk"></span>
+      <a data-author-link target="_blank" rel="noopener noreferrer" data-i18n="followTitle"></a></p>
     <form method="dialog">
       <button value="ok" data-i18n="introOk"></button>
       <button value="never" class="ghost" data-i18n="introNever"></button>
@@ -56,7 +58,7 @@
       <div id="drop-line" hidden></div>
       <div id="guide" hidden data-i18n-title="guideHelp"></div>
       <div id="dock">
-      <p id="tip" hidden role="status"></p>
+      <div id="tips" role="status"></div>
       <div id="selection-bar" hidden>
         <span id="selection-text"></span>
         <span class="pin-group"><span data-i18n="pinLabel"></span>
@@ -92,7 +94,8 @@
       <details class="fold" id="fold-order">
         <summary><h3 data-i18n="sectionOrder"></h3><span class="changed" data-i18n="foldChanged" hidden></span></summary>
         <label class="control"><span class="label"><span data-i18n="startHue"></span></span>
-          <input id="startHue" type="range" min="0" max="359" step="1" class="hue"></label>
+          <input id="startHue" type="range" min="0" max="359" step="1" class="hue">
+          <small data-i18n="startHueHelp"></small></label>
         <label class="control"><span class="label"><span data-i18n="steps"></span><output for="steps"></output></span>
           <input id="steps" type="range" min="0" max="24" step="1">
           <small data-i18n="stepsHelp"></small></label>
@@ -137,10 +140,10 @@
 
       <section>
         <h2 data-i18n="sectionPreview"></h2>
-        <label class="control inline"><span class="label"><span data-i18n="columns"></span></span>
+        <label class="control inline" id="columns-row"><span class="label"><span data-i18n="columns"></span></span>
           <input id="columns" type="number" min="0" max="60" step="1" inputmode="numeric"></label>
         <small data-i18n="columnsHelp"></small>
-        <label class="check"><input id="listLayout" type="checkbox"><span data-i18n="listLayout"></span></label>
+        <label class="check"><input id="listLayout" type="checkbox"><span id="listLayout-text" data-i18n="listLayout"></span></label>
         <label class="check"><input id="showGuide" type="checkbox"><span data-i18n="showGuide"></span></label>
         <label class="check"><input id="showTips" type="checkbox"><span data-i18n="showTips"></span></label>
       </section>
@@ -172,7 +175,8 @@
       <p class="hint" data-i18n="reloadPostersHelp"></p>
       <button id="reset" type="button" class="ghost" data-i18n="reset"></button>
 
-      <p class="legal" data-i18n="legal"></p>
+      <p class="legal"><span data-i18n="legal"></span><br><span data-i18n="madeBy"></span>
+        <a data-author-link target="_blank" rel="noopener noreferrer" data-i18n="followTitle"></a></p>
     </aside>
   </main>
 

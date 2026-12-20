@@ -412,5 +412,35 @@
   },
   "searchFailed": {
     "message": "Die Liste konnte nicht gelesen werden. Noch einmal versuchen."
+  },
+  "follow": {
+    "message": "Folgen"
+  },
+  "followTitle": {
+    "message": "Folge mir auf Letterboxd"
+  },
+  "followAsk": {
+    "message": "Gefällt es dir?"
+  },
+  "madeBy": {
+    "message": "Von lost.in.a.wave –"
+  },
+  "tipStart": {
+    "message": "Tipp: Soll die Liste mit einer Farbe beginnen, unter „Schwarz, Weiß und Grau“ die Position auf „Nach den Farben“ stellen."
+  },
+  "startHueHelp": {
+    "message": "Weiß oder Schwarz steht noch vorn? Unten die Position auf „Nach den Farben“ stellen."
+  },
+  "tipGrid": {
+    "message": "Willst du dein Letterboxd-Raster mit $1 Postern pro Zeile sehen?"
+  },
+  "tipGridAction": {
+    "message": "Einrichten"
+  },
+  "tipDismiss": {
+    "message": "Ausblenden"
+  },
+  "listLayoutN": {
+    "message": "Vorschau mit $1 Spalten"
   }
 }

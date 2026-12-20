@@ -19,7 +19,7 @@ dark posters last.
 - Preview before anything changes
 - Settings with instant effect: start colour, colour steps, smoothing, how white or
   dark posters are treated, grid width
-- Drag single posters to where you want them
+- Drag posters where you want them, several at once, or pin a poster to a colour
 - Hands the new order to Letterboxd's list editor as unsaved changes; notes and chosen posters of the entries are kept
 - Download the order of someone else's list as a file
 - Works on other people's lists too (preview and download)
@@ -42,10 +42,11 @@ Chrome: Fun (or Productivity). Firefox: Photos, Music & Videos.
 | Permission | Why |
 | --- | --- |
 | `storage` | Remembers the sorting settings, per poster a few colour values so a second run is instant, and per list the posters moved or pinned by hand. Stays in the browser. |
-| Host `https://letterboxd.com/*` | Adds the button to list pages and reads the pages of the list the user is viewing, plus the poster address of each film on it. |
+| Host `https://letterboxd.com/*` | Adds the button and the search field to list pages, reads the pages of the list the user is viewing plus the poster address of each film on it, and puts the new order into the list editor of the user's own list as unsaved changes. |
 | Host `https://a.ltrbxd.com/*` | Loads the poster images so their colours can be measured. Browsers do not let a page read the pixels of images from another address without this permission. |
 
-Single purpose (Chrome): preview and export a Letterboxd list sorted by poster colour.
+Single purpose (Chrome): tools for Letterboxd list pages. It sorts a list by poster colour and
+finds films within a list.
 
 Remote code: none. All code is in the package; nothing is downloaded and executed.
 

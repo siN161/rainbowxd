@@ -65,7 +65,7 @@ function openOverlay() {
   frame.src = overlayUrl;
   frame.title = t('buttonLabel');
   frame.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;border:0;margin:0;padding:0;' +
-    'z-index:2147483647;background:#0e0f12;color-scheme:dark;';
+    'z-index:2147483647;background:#14181c;color-scheme:dark;';
   const previousOverflow = document.documentElement.style.overflow;
   document.documentElement.style.overflow = 'hidden';
 

@@ -20,5 +20,6 @@ Rainbowxd collects no data.
   kept in the page storage of letterboxd.com for a few minutes at most, so that the
   editor page can pick it up. It is removed once the editor has it.
 - It never saves or submits anything on Letterboxd and never handles your password.
+- The "Follow" links open the maker's public Letterboxd profile in a new tab, like any other link. Nothing happens unless you click one.
 
 Rainbowxd is an unofficial project and is not affiliated with Letterboxd.
